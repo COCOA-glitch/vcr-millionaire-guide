@@ -1,0 +1,302 @@
+```html
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MILLIONAIRE 非公式ファンメイド早見表 | VCR STORY</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Noto Sans JP -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Inter"', '"Noto Sans JP"', 'sans-serif'],
+                    },
+                    colors: {
+                        neon: {
+                            gold: '#f59e0b',
+                            cyan: '#06b6d4',
+                            magenta: '#ec4899',
+                        },
+                        dark: {
+                            950: '#080c14',
+                            900: '#0e1522',
+                            800: '#131c2e',
+                            700: '#1e293b',
+                        }
+                    },
+                    boxShadow: {
+                        'neon-gold': '0 0 18px rgba(245, 158, 11, 0.25)',
+                        'neon-cyan': '0 0 18px rgba(6, 182, 212, 0.25)',
+                        'neon-magenta': '0 0 18px rgba(236, 72, 153, 0.25)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #080c14;
+            color: #f3f4f6;
+            background-image:
+                radial-gradient(circle at 12% 8%, rgba(6, 182, 212, 0.12) 0%, transparent 38%),
+                radial-gradient(circle at 88% 22%, rgba(236, 72, 153, 0.11) 0%, transparent 40%),
+                radial-gradient(circle at 50% 85%, rgba(245, 158, 11, 0.08) 0%, transparent 45%);
+        }
+        .bg-grid {
+            background-size: 36px 36px;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .card-hover {
+            transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body id="top" class="bg-grid antialiased selection:bg-neon-cyan selection:text-dark-950">
+
+    <!-- 1. スティッキーヘッダー & ナビゲーション -->
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-dark-950/90 border-b border-white/10">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex items-center justify-between h-14 sm:h-16">
+                <a href="#top" class="flex items-center gap-2.5 shrink-0">
+                    <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-neon-gold via-amber-400 to-neon-magenta flex items-center justify-center font-black text-dark-950 text-lg shadow-neon-gold">M</span>
+                    <div class="leading-tight">
+                        <span class="block font-black tracking-wide text-sm sm:text-base text-white">MILLIONAIRE</span>
+                        <span class="block text-[10px] font-bold text-neon-cyan tracking-wider">非公式ファンメイド早見表</span>
+                    </div>
+                </a>
+                <!-- PC用ナビ -->
+                <nav class="hidden sm:flex items-center gap-1 text-xs font-bold">
+                    <a href="#rules" class="px-3 py-2 rounded-lg text-gray-300 hover:text-neon-gold hover:bg-white/5 transition">ルール概要</a>
+                    <a href="#timeline" class="px-3 py-2 rounded-lg text-gray-300 hover:text-neon-cyan hover:bg-white/5 transition">タイムライン</a>
+                    <a href="#cp-tool" class="px-3 py-2 rounded-lg text-gray-300 hover:text-neon-gold hover:bg-white/5 transition">CP計算</a>
+                    <a href="#cards" class="px-3 py-2 rounded-lg text-gray-300 hover:text-neon-magenta hover:bg-white/5 transition">カード図鑑</a>
+                </nav>
+            </div>
+            <!-- スマホ専用横スクロールナビタブ -->
+            <nav class="flex sm:hidden items-center gap-1.5 pb-2.5 overflow-x-auto no-scrollbar text-xs font-bold">
+                <a href="#rules" class="shrink-0 px-3 py-1.5 rounded-full bg-dark-800 border border-white/10 text-gray-200 active:bg-neon-gold active:text-dark-950">ルール概要</a>
+                <a href="#timeline" class="shrink-0 px-3 py-1.5 rounded-full bg-dark-800 border border-white/10 text-gray-200 active:bg-neon-cyan active:text-dark-950">タイムライン</a>
+                <a href="#cp-tool" class="shrink-0 px-3 py-1.5 rounded-full bg-dark-800 border border-white/10 text-gray-200 active:bg-neon-gold active:text-dark-950">CP計算ツール</a>
+                <a href="#cards" class="shrink-0 px-3 py-1.5 rounded-full bg-dark-800 border border-white/10 text-gray-200 active:bg-neon-magenta active:text-white">カード図鑑</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ヘッダー直下の非公式免責バナー -->
+    <div class="bg-amber-500/10 border-b border-neon-gold/30">
+        <div class="max-w-6xl mx-auto px-4 py-3 text-xs sm:text-sm text-amber-200/95 leading-relaxed">
+            <span class="inline-block px-2 py-0.5 mr-1.5 rounded bg-neon-gold text-dark-950 font-black text-[10px] align-middle">非公式</span>
+            本ページは非公式のファン作成マニュアルであり、公式・運営様とは一切関係ありません。ルールの誤り・カードの追加情報・削除依頼等はX（<a href="#footer" class="underline font-bold text-neon-gold hover:text-amber-300">@あなたのID</a>）までご連絡ください。
+        </div>
+    </div>
+
+    <!-- ヒーローセクション -->
+    <section class="relative py-10 sm:py-14 border-b border-white/10">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-neon-gold via-yellow-200 to-neon-magenta mb-3">
+                MILLIONAIRE<br class="sm:hidden"> 非公式マニュアル
+            </h1>
+            <p class="text-sm sm:text-base text-gray-300 font-medium max-w-2xl mx-auto mb-6">
+                VCR STORYのオリジナルカードゲーム『MILLIONAIRE（ミリオネア）』のルール・タイムライン・CP計算・カード図鑑をスマホで見やすくまとめたファンメイド早見表です。
+            </p>
+            <div class="flex flex-wrap justify-center gap-2 sm:gap-3 text-xs sm:text-sm font-bold">
+                <span class="px-3.5 py-2 rounded-xl bg-dark-800 border border-white/10 text-neon-gold">🏆 視聴者100万人で勝利</span>
+                <span class="px-3.5 py-2 rounded-xl bg-dark-800 border border-white/10 text-neon-cyan">🃏 40枚 / 同名3枚まで</span>
+                <span class="px-3.5 py-2 rounded-xl bg-dark-800 border border-white/10 text-emerald-400">⚡ CP上限 2400</span>
+                <span class="px-3.5 py-2 rounded-xl bg-dark-800 border border-white/10 text-neon-magenta">⏱ 6時〜26時（最長10日）</span>
+            </div>
+        </div>
+    </section>
+
+    <main class="max-w-6xl mx-auto px-4 py-10 sm:py-12 space-y-14 sm:space-y-18">
+
+        <!-- 1. ルール概要 -->
+        <section id="rules" class="scroll-mt-28">
+            <div class="mb-5">
+                <div class="flex items-center gap-2 mb-1">
+                    <span class="px-2 py-0.5 rounded bg-neon-gold/20 text-neon-gold font-black text-xs">01</span>
+                    <h2 class="text-xl sm:text-3xl font-black text-white">ルール概要</h2>
+                </div>
+                <p class="text-xs sm:text-sm text-gray-400">初めて観戦・プレイする方でも押さえておきたい基本の4ポイント。</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                <div class="card-hover p-4 sm:p-5 rounded-2xl bg-dark-800 border border-neon-gold/30">
+                    <div class="text-xs font-bold text-neon-gold mb-1">勝利条件</div>
+                    <div class="text-xl font-black text-white mb-1.5">視聴者 100万人</div>
+                    <p class="text-xs text-gray-300 leading-relaxed">最長10日間のうちに、先に視聴者（登録者）100万人を達成したプレイヤーの勝利。</p>
+                </div>
+                <div class="card-hover p-4 sm:p-5 rounded-2xl bg-dark-800 border border-neon-cyan/30">
+                    <div class="text-xs font-bold text-neon-cyan mb-1">デッキ枚数・制限</div>
+                    <div class="text-xl font-black text-white mb-1.5">40枚 / 同名3枚</div>
+                    <p class="text-xs text-gray-300 leading-relaxed">デッキはぴったり40枚構成。同じ名前のカードは最大3枚まで採用できます。</p>
+                </div>
+                <div class="card-hover p-4 sm:p-5 rounded-2xl bg-dark-800 border border-emerald-400/30">
+                    <div class="text-xs font-bold text-emerald-400 mb-1">コスト上限</div>
+                    <div class="text-xl font-black text-white mb-1.5">合計 2400 CP</div>
+                    <p class="text-xs text-gray-300 leading-relaxed">40枚のカードパワー（CP）合計が2400以下になるように構築します。</p>
+                </div>
+                <div class="card-hover p-4 sm:p-5 rounded-2xl bg-dark-800 border border-neon-magenta/30">
+                    <div class="text-xs font-bold text-neon-magenta mb-1">試合時間</div>
+                    <div class="text-xl font-black text-white mb-1.5">6時〜26時 × 最長10日</div>
+                    <p class="text-xs text-gray-300 leading-relaxed">1日は6時スタート、26時終了。配信や企画で時間を使いながら進行します。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. インタラクティブ・タイムライン -->
+        <section id="timeline" class="scroll-mt-28">
+            <div class="mb-5">
+                <div class="flex items-center gap-2 mb-1">
+                    <span class="px-2 py-0.5 rounded bg-neon-cyan/20 text-neon-cyan font-black text-xs">02</span>
+                    <h2 class="text-xl sm:text-3xl font-black text-white">1日のタイムライン（6時〜26時）</h2>
+                </div>
+                <p class="text-xs sm:text-sm text-gray-400">時間帯ボタンを横スクロール・タップすると、各フェーズの解説が表示されます。</p>
+            </div>
+
+            <div class="bg-dark-800/90 border border-white/10 rounded-2xl p-4 sm:p-6 shadow-xl">
+                <div class="flex gap-2 overflow-x-auto no-scrollbar pb-3 mb-4" role="tablist" aria-label="1日の時間帯">
+                    <button onclick="selectTime('t6')" id="btn-t6" class="time-btn shrink-0 min-w-[104px] sm:min-w-[124px] px-3 py-3 rounded-xl bg-gradient-to-br from-neon-gold to-amber-400 text-dark-950 font-black text-left transition ring-2 ring-white shadow-neon-gold">
+                        <div class="text-[10px] opacity-80 font-bold">朝 / ドロー</div>
+                        <div class="text-base sm:text-lg leading-tight">6:00〜</div>
+                    </button>
+                    <button onclick="selectTime('t9')" id="btn-t9" class="time-btn shrink-0 min-w-[104px] sm:min-w-[124px] px-3 py-3 rounded-xl bg-dark-900 border border-white/15 text-gray-200 font-bold text-left transition opacity-80">
+                        <div class="text-[10px] text-neon-cyan font-bold">午前</div>
+                        <div class="text-base sm:text-lg leading-tight">9:00〜</div>
+                    </button>
+                    <button onclick="selectTime('t12')" id="btn-t12" class="time-btn shrink-0 min-w-[104px] sm:min-w-[124px] px-3 py-3 rounded-xl bg-dark-900 border border-white/15 text-gray-200 font-bold text-left transition opacity-80">
+                        <div class="text-[10px] text-neon-gold font-bold">昼 / ドロー</div>
+                        <div class="text-base sm:text-lg leading-tight">12:00〜</div>
+                    </button>
+                    <button onclick="selectTime('t15')" id="btn-t15" class="time-btn shrink-0 min-w-[104px] sm:min-w-[124px] px-3 py-3 rounded-xl bg-dark-900 border border-white/15 text-gray-200 font-bold text-left transition opacity-80">
+                        <div class="text-[10px] text-amber-400 font-bold">午後</div>
+                        <div class="text-base sm:text-lg leading-tight">15:00〜</div>
+                    </button>
+                    <button onclick="selectTime('t19')" id="btn-t19" class="time-btn shrink-0 min-w-[104px] sm:min-w-[124px] px-3 py-3 rounded-xl bg-dark-900 border border-white/15 text-gray-200 font-bold text-left transition opacity-80">
+                        <div class="text-[10px] text-neon-magenta font-bold">夜 / 黄金帯</div>
+                        <div class="text-base sm:text-lg leading-tight">19:00〜</div>
+                    </button>
+                    <button onclick="selectTime('t22')" id="btn-t22" class="time-btn shrink-0 min-w-[104px] sm:min-w-[124px] px-3 py-3 rounded-xl bg-dark-900 border border-white/15 text-gray-200 font-bold text-left transition opacity-80">
+                        <div class="text-[10px] text-pink-400 font-bold">夜後半</div>
+                        <div class="text-base sm:text-lg leading-tight">22:00〜</div>
+                    </button>
+                    <button onclick="selectTime('t24')" id="btn-t24" class="time-btn shrink-0 min-w-[104px] sm:min-w-[124px] px-3 py-3 rounded-xl bg-dark-900 border border-white/15 text-gray-200 font-bold text-left transition opacity-80">
+                        <div class="text-[10px] text-purple-300 font-bold">深夜 / 締切</div>
+                        <div class="text-base sm:text-lg leading-tight">24:00〜26:00</div>
+                    </button>
+                </div>
+
+                <!-- 時間帯詳細 -->
+                <div id="time-detail" class="p-4 sm:p-5 rounded-xl bg-dark-900 border border-neon-cyan/40"></div>
+            </div>
+        </section>
+
+        <!-- 3. 簡易CP計算ツール -->
+        <section id="cp-tool" class="scroll-mt-28">
+            <div class="mb-5">
+                <div class="flex items-center gap-2 mb-1">
+                    <span class="px-2 py-0.5 rounded bg-neon-gold/20 text-neon-gold font-black text-xs">03</span>
+                    <h2 class="text-xl sm:text-3xl font-black text-white">簡易CP計算ツール</h2>
+                </div>
+                <p class="text-xs sm:text-sm text-gray-400">カード枚数と平均CPから、上限 <strong>2400 CP</strong> への収まりと残りCPをリアルタイムに計算します。</p>
+            </div>
+
+            <div class="p-5 sm:p-6 rounded-2xl bg-dark-800/95 border border-neon-gold/40 shadow-neon-gold">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+                    <div>
+                        <label for="card-count" class="block text-xs font-bold text-gray-300 mb-1.5">カード枚数（1〜40枚）</label>
+                        <input type="number" id="card-count" min="1" max="40" value="40" class="w-full px-4 py-3 rounded-xl bg-dark-900 border border-white/20 text-white font-mono text-lg focus:outline-none focus:border-neon-gold">
+                    </div>
+                    <div>
+                        <label for="avg-cp" class="block text-xs font-bold text-gray-300 mb-1.5">1枚あたりの平均CP</label>
+                        <input type="number" id="avg-cp" min="0" max="500" value="60" class="w-full px-4 py-3 rounded-xl bg-dark-900 border border-white/20 text-white font-mono text-lg focus:outline-none focus:border-neon-gold">
+                    </div>
+                </div>
+
+                <!-- ゲージ表示 -->
+                <div class="mb-4">
+                    <div class="flex justify-between text-xs font-bold mb-1.5">
+                        <span id="cp-status-text" class="text-emerald-400">2400 CPに収まっています！</span>
+                        <span class="font-mono text-white"><span id="total-cp">2,400</span> / 2,400 CP</span>
+                    </div>
+                    <div class="w-full h-4 bg-dark-900 rounded-full overflow-hidden border border-white/10">
+                        <div id="cp-bar" class="h-full bg-gradient-to-r from-neon-cyan to-neon-gold transition-all duration-300" style="width: 100%;"></div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-3 border-t border-white/10 text-sm">
+                    <div>
+                        <span class="text-gray-400">残り使えるCP：</span>
+                        <span id="remaining-cp" class="font-mono font-black text-xl text-neon-gold">0</span>
+                    </div>
+                    <div id="per-card-hint" class="text-xs text-gray-400 font-bold">
+                        ※40枚すべて平均60CPでちょうど上限2400になります
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. カード図鑑＆検索・複合フィルタ -->
+        <section id="cards" class="scroll-mt-28">
+            <div class="mb-5">
+                <div class="flex items-center gap-2 mb-1">
+                    <span class="px-2 py-0.5 rounded bg-neon-magenta/20 text-neon-magenta font-black text-xs">04</span>
+                    <h2 class="text-xl sm:text-3xl font-black text-white">カード図鑑＆検索・複合フィルタ</h2>
+                </div>
+                <p class="text-xs sm:text-sm text-gray-400">
+                    一般（スターター）とオリジナルパック（第1弾：2026/12/15・400万円 ／ 第2弾「物語の伝承」：2026/12/18・400万円 ※各1パック5枚入・5%でFoil）の収録データを絞り込めます。
+                </p>
+            </div>
+
+            <!-- 情報提供の呼びかけ案内 -->
+            <div class="mb-4 p-3.5 sm:p-4 rounded-2xl bg-neon-cyan/10 border border-neon-cyan/30 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div class="text-xs sm:text-sm text-cyan-100 leading-relaxed">
+                    <span class="inline-block px-2 py-0.5 mr-1.5 rounded bg-neon-cyan text-dark-950 font-black text-[10px] align-middle">情報募集中</span>
+                    「※調査中／暫定」バッジのカードは弾数や詳細効果などを確認中です。お持ちのカード情報があれば、X（<strong>@あなたのID</strong>）のリプ・DMで教えていただけると助かります！
+                </div>
+            </div>
+
+            <!-- フィルタパネル -->
+            <div class="bg-dark-800/85 border border-white/10 rounded-2xl p-4 sm:p-5 space-y-4 mb-5">
+                <!-- キーワード検索 -->
+                <div>
+                    <input type="text" id="search-input" placeholder="🔍 キーワード検索（例: 橘ひなの, CH01, マイク, ノリ, ロールプレイ）" class="w-full px-4 py-3 rounded-xl bg-dark-900 border border-white/20 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-neon-cyan">
+                </div>
+
+                <!-- パック／収録区分フィルタ -->
+                <div>
+                    <div class="text-[11px] font-bold text-gray-400 mb-2">パック／収録区分</div>
+                    <div class="flex flex-wrap gap-1.5" id="pack-filters">
+                        <button onclick="setPackFilter('all')" data-pack="all" class="pack-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-neon-gold text-dark-950 transition">すべて</button>
+                        <button onclick="setPackFilter('一般（スターター）')" data-pack="一般（スターター）" class="pack-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-dark-900 border border-white/10 text-gray-300 transition">一般（スターター）</button>
+                        <button onclick="setPackFilter('オリジナルパック')" data-pack="オリジナルパック" class="pack-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-dark-900 border border-white/10 text-gray-300 transition">第1弾・第2弾パック（物語の伝承含む）</button>
+                    </div>
+                </div>
+
+                <!-- レアリティフィルタ -->
+                <div>
+                    <div class="text-[11px] font-bold text-gray-400 mb-2">レアリティ</div>
+                    <div class="flex flex-wrap gap-1.5" id="rarity-filters">
+                        <button onclick="setRarityFilter('all')" data-rarity="all" class="rarity-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-neon-cyan text-dark-950 transition">すべて</button>
+                        <button onclick="setRarityFilter('UR')" data-rarity="UR" class="rarity-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-dark-900 border border-white/10 text-gray-300 transition">UR</button>
+                        <button onclick="setRarityFilter('SR')" data-rarity="SR" class="rarity-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-dark-900 border border-white/10 text-gray-300 transition">SR</button>
+                        <button onclick="setRarityFilt
