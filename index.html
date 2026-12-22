@@ -1,4 +1,4 @@
-```html
+html
 <!DOCTYPE html>
 <html lang="ja" class="scroll-smooth">
 <head>
@@ -299,4 +299,336 @@
                         <button onclick="setRarityFilter('all')" data-rarity="all" class="rarity-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-neon-cyan text-dark-950 transition">すべて</button>
                         <button onclick="setRarityFilter('UR')" data-rarity="UR" class="rarity-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-dark-900 border border-white/10 text-gray-300 transition">UR</button>
                         <button onclick="setRarityFilter('SR')" data-rarity="SR" class="rarity-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-dark-900 border border-white/10 text-gray-300 transition">SR</button>
-                        <button onclick="setRarityFilt
+                        <button onclick="setRarityFilter('R')" data-rarity="R" class="rarity-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-dark-900 border border-white/10 text-gray-300 transition">R</button>
+                        <button onclick="setRarityFilter('一般')" data-rarity="一般" class="rarity-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-dark-900 border border-white/10 text-gray-300 transition">一般</button>
+                    </div>
+                </div>
+
+                <!-- カード5種フィルタ -->
+                <div>
+                    <div class="text-[11px] font-bold text-gray-400 mb-2">カード5種</div>
+                    <div class="flex flex-wrap gap-1.5" id="type-filters">
+                        <button onclick="setTypeFilter('all')" data-type="all" class="type-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-neon-magenta text-white transition">すべて</button>
+                        <button onclick="setTypeFilter('配信者')" data-type="配信者" class="type-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-dark-900 border border-white/10 text-gray-300 transition">配信者</button>
+                        <button onclick="setTypeFilter('企画')" data-type="企画" class="type-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-dark-900 border border-white/10 text-gray-300 transition">企画</button>
+                        <button onclick="setTypeFilter('エピソード')" data-type="エピソード" class="type-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-dark-900 border border-white/10 text-gray-300 transition">エピソード</button>
+                        <button onclick="setTypeFilter('リアクション')" data-type="リアクション" class="type-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-dark-900 border border-white/10 text-gray-300 transition">リアクション</button>
+                        <button onclick="setTypeFilter('アイテム')" data-type="アイテム" class="type-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-dark-900 border border-white/10 text-gray-300 transition">アイテム</button>
+                    </div>
+                </div>
+
+                <!-- ジャンルタグフィルタ -->
+                <div>
+                    <div class="text-[11px] font-bold text-gray-400 mb-2">ジャンルタグ</div>
+                    <div class="flex flex-wrap gap-1.5" id="tag-filters">
+                        <button onclick="setTagFilter('all')" data-tag="all" class="tag-btn px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-400 text-dark-950 transition">すべて</button>
+                        <button onclick="setTagFilter('雑談')" data-tag="雑談" class="tag-btn px-3 py-1.5 rounded-full text-xs font-bold bg-dark-900 border border-white/10 text-gray-300 transition">雑談</button>
+                        <button onclick="setTagFilter('FPS')" data-tag="FPS" class="tag-btn px-3 py-1.5 rounded-full text-xs font-bold bg-dark-900 border border-white/10 text-gray-300 transition">FPS</button>
+                        <button onclick="setTagFilter('音楽')" data-tag="音楽" class="tag-btn px-3 py-1.5 rounded-full text-xs font-bold bg-dark-900 border border-white/10 text-gray-300 transition">音楽</button>
+                        <button onclick="setTagFilter('MOBA')" data-tag="MOBA" class="tag-btn px-3 py-1.5 rounded-full text-xs font-bold bg-dark-900 border border-white/10 text-gray-300 transition">MOBA</button>
+                        <button onclick="setTagFilter('飲食店')" data-tag="飲食店" class="tag-btn px-3 py-1.5 rounded-full text-xs font-bold bg-dark-900 border border-white/10 text-gray-300 transition">飲食店</button>
+                        <button onclick="setTagFilter('警察')" data-tag="警察" class="tag-btn px-3 py-1.5 rounded-full text-xs font-bold bg-dark-900 border border-white/10 text-gray-300 transition">警察</button>
+                        <button onclick="setTagFilter('ロールプレイ')" data-tag="ロールプレイ" class="tag-btn px-3 py-1.5 rounded-full text-xs font-bold bg-dark-900 border border-white/10 text-gray-300 transition">ロールプレイ</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 件数＆リセット -->
+            <div class="flex items-center justify-between text-xs text-gray-400 mb-3 px-1">
+                <span>表示中：<strong id="result-count" class="text-white">0</strong> 件 / 全 <span id="total-count">0</span> 件</span>
+                <button onclick="resetFilters()" class="text-neon-cyan hover:underline font-bold">フィルタをすべてリセット</button>
+            </div>
+
+            <!-- カード一覧グリッド（スマホ1カラム、タブレット2カラム、PC3カラム） -->
+            <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+        </section>
+
+    </main>
+
+    <!-- フッター -->
+    <footer id="footer" class="border-t border-white/10 bg-dark-950 py-10 mt-14">
+        <div class="max-w-6xl mx-auto px-4 text-center space-y-4">
+            <div class="font-black tracking-widest text-lg text-white">MILLIONAIRE 非公式ファンメイド早見表</div>
+            <p class="text-xs sm:text-sm text-amber-200/90 leading-relaxed max-w-2xl mx-auto bg-amber-500/10 border border-neon-gold/30 rounded-xl px-4 py-3">
+                本ページは非公式のファン作成マニュアルであり、公式・運営様とは一切関係ありません。ルールの誤り・カードの追加情報・削除依頼等はX（<strong>@あなたのID</strong>）までご連絡ください。
+            </p>
+            <div class="pt-2">
+                <a href="#top" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-dark-800 border border-white/15 text-xs font-bold text-gray-200 hover:border-neon-cyan hover:text-neon-cyan transition">
+                    ↑ トップへ戻る
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 1. タイムラインデータ（6時〜26時）
+        const timeData = {
+            t6: {
+                title: '朝 6:00 〜 8:59',
+                badge: 'ドローあり (6:00)',
+                badgeColor: 'bg-sky-500/20 text-sky-300 border-sky-400/40',
+                desc: '1日のスタート。6時にカードをドロー＆アンタップします。自宅枠で朝の基本配信（CH01など）を始めるか、スタジオ枠へ移動して企画の仕込みを始めましょう。'
+            },
+            t9: {
+                title: '午前 9:00 〜 11:59',
+                badge: '立ち上がり',
+                badgeColor: 'bg-cyan-500/20 text-cyan-300 border-cyan-400/40',
+                desc: '昼のドローに向けて盤面を整える時間帯。消費時間の短いエピソード（1h〜）や0hのアイテム装備で配信者を強化できます。'
+            },
+            t12: {
+                title: '昼 12:00 〜 14:59',
+                badge: 'ドローあり (12:00)',
+                badgeColor: 'bg-amber-500/20 text-amber-300 border-amber-400/40',
+                desc: '2回目のドローが発生。手札が増えるため、消費時間3〜6hの「企画」や昼の基本配信（CH02など）を本格的に動かしやすくなります。'
+            },
+            t15: {
+                title: '午後 15:00 〜 18:59',
+                badge: '中盤戦',
+                badgeColor: 'bg-orange-500/20 text-orange-300 border-orange-400/40',
+                desc: 'スタジオ企画へのゲスト参加や、リアクション（0h）での差し合いが熱くなる時間帯。相手の残り時間や疲れの状態にも注目しましょう。'
+            },
+            t19: {
+                title: '夜 19:00 〜 21:59',
+                badge: 'ゴールデンタイム',
+                badgeColor: 'bg-fuchsia-500/20 text-fuchsia-300 border-fuchsia-400/40',
+                desc: '1日の中で最も盛り上がる主力時間帯。夜の基本配信（CH03 / FP01）や大型企画を合わせて、一気に視聴者100万人を目指します。'
+            },
+            t22: {
+                title: '夜後半 22:00 〜 23:59',
+                badge: '終盤戦',
+                badgeColor: 'bg-pink-500/20 text-pink-300 border-pink-400/40',
+                desc: '26時までの残り時間が少なくなってきます。3〜6hの大型行動が入るか計算しながら、無理のない立ち回りを選択します。'
+            },
+            t24: {
+                title: '深夜 24:00 〜 26:00',
+                badge: '1日の締切 (26:00)',
+                badgeColor: 'bg-purple-500/20 text-purple-300 border-purple-400/40',
+                desc: '26時で1日が終了します。残った時間で1hのエピソードや0hのアイテム・リアクションを使い切るか、「手番の終了」を選びましょう。'
+            }
+        };
+
+        function selectTime(key) {
+            const data = timeData[key];
+            const detailEl = document.getElementById('time-detail');
+            detailEl.innerHTML = `
+                <div class="flex flex-wrap items-center gap-2.5 mb-2">
+                    <h3 class="text-lg sm:text-xl font-black text-white">${data.title}</h3>
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${data.badgeColor}">${data.badge}</span>
+                </div>
+                <p class="text-xs sm:text-sm text-gray-200 leading-relaxed">${data.desc}</p>
+            `;
+
+            document.querySelectorAll('.time-btn').forEach(btn => {
+                btn.className = 'time-btn shrink-0 min-w-[104px] sm:min-w-[124px] px-3 py-3 rounded-xl bg-dark-900 border border-white/15 text-gray-200 font-bold text-left transition opacity-80';
+            });
+            const activeBtn = document.getElementById(`btn-${key}`);
+            activeBtn.className = 'time-btn shrink-0 min-w-[104px] sm:min-w-[124px] px-3 py-3 rounded-xl bg-gradient-to-br from-neon-gold to-amber-400 text-dark-950 font-black text-left transition ring-2 ring-white shadow-neon-gold';
+        }
+        selectTime('t6');
+
+        // 2. 簡易CP計算ツール
+        const cardCountInput = document.getElementById('card-count');
+        const avgCpInput = document.getElementById('avg-cp');
+        const totalCpEl = document.getElementById('total-cp');
+        const remainingCpEl = document.getElementById('remaining-cp');
+        const statusTextEl = document.getElementById('cp-status-text');
+        const cpBarEl = document.getElementById('cp-bar');
+        const perCardHintEl = document.getElementById('per-card-hint');
+
+        function updateCpCalc() {
+            const count = Math.max(0, parseInt(cardCountInput.value) || 0);
+            const avg = Math.max(0, parseInt(avgCpInput.value) || 0);
+            const total = count * avg;
+            const remaining = 2400 - total;
+            const percent = Math.min(100, (total / 2400) * 100);
+
+            totalCpEl.textContent = total.toLocaleString();
+            remainingCpEl.textContent = remaining.toLocaleString();
+            cpBarEl.style.width = `${percent}%`;
+
+            if (total <= 2400) {
+                statusTextEl.textContent = '2400 CPに収まっています！';
+                statusTextEl.className = 'text-emerald-400';
+                remainingCpEl.className = 'font-mono font-black text-xl text-neon-gold';
+                cpBarEl.className = 'h-full bg-gradient-to-r from-neon-cyan to-neon-gold transition-all duration-300';
+            } else {
+                statusTextEl.textContent = `${Math.abs(remaining).toLocaleString()} CP オーバーしています！`;
+                statusTextEl.className = 'text-rose-400';
+                remainingCpEl.className = 'font-mono font-black text-xl text-rose-400';
+                cpBarEl.className = 'h-full bg-gradient-to-r from-orange-500 to-rose-600 transition-all duration-300';
+            }
+
+            if (count > 0 && count < 40) {
+                const restCards = 40 - count;
+                const safeAvg = remaining > 0 ? Math.floor(remaining / restCards) : 0;
+                perCardHintEl.textContent = `※残り${restCards}枚は平均 ${safeAvg} CP 以下で2400に収まります`;
+            } else {
+                perCardHintEl.textContent = '※40枚すべて平均60CPでちょうど上限2400になります';
+            }
+        }
+        cardCountInput.addEventListener('input', updateCpCalc);
+        avgCpInput.addEventListener('input', updateCpCalc);
+
+        // 3. カード図鑑データ
+        const cardData = [
+            // ■ オリジナルパック（第1弾・第2弾「物語の伝承」含む）
+            { name: '伝説のナイフハート｜橘ひなの', pack: 'オリジナルパック', type: '配信者', rarity: 'UR', tags: [], cp: null, stats: '確認中', effect: '確認中', provisional: true },
+            { name: '平岩康佑｜平岩康佑', pack: 'オリジナルパック', type: '配信者', rarity: 'UR', tags: [], cp: null, stats: '確認中', effect: '確認中', provisional: true },
+            { name: '夜の歌姫 KAWAII CLUB｜KAWAII CLUB', pack: 'オリジナルパック', type: '配信者', rarity: 'UR', tags: [], cp: null, stats: '確認中', effect: '確認中', provisional: true },
+            { name: '色彩の使い手 けんき｜けんき', pack: 'オリジナルパック', type: '配信者', rarity: 'UR', tags: [], cp: null, stats: '確認中', effect: '確認中', provisional: true },
+            { name: 'プロ転売ヤー 笹木咲｜笹木咲', pack: 'オリジナルパック', type: '配信者', rarity: 'UR', tags: [], cp: null, stats: '確認中', effect: '確認中', provisional: true },
+            { name: '除夜のケツ 夕刻ロベル｜夕刻ロベル', pack: 'オリジナルパック', type: '配信者', rarity: 'UR', tags: [], cp: null, stats: '確認中', effect: '確認中', provisional: true },
+            { name: '銀色の稲妻 関優太｜関優太', pack: 'オリジナルパック', type: '配信者', rarity: 'UR', tags: [], cp: null, stats: '確認中', effect: '確認中', provisional: true },
+            { name: '家入ポポ｜家入ポポ', pack: 'オリジナルパック', type: '配信者', rarity: 'SR', tags: ['ロールプレイ'], cp: null, stats: '確認中', effect: '配信の後、自宅のほかの味方全員の「疲れ」を1つずつ取り除く', provisional: true },
+            { name: '藍沢エマ', pack: 'オリジナルパック', type: '配信者', rarity: 'R', tags: [], cp: 35, stats: '確認中', effect: '確認中', provisional: true },
+            { name: 'でかいけつで解決 千燈ゆうひ', pack: 'オリジナルパック', type: '配信者', rarity: '確認中', tags: [], cp: 74, stats: '確認中', effect: '確認中', provisional: true },
+            { name: 'わいわい', pack: 'オリジナルパック', type: '配信者', rarity: '確認中', tags: ['ロールプレイ', 'ギャング'], cp: 63, stats: '確認中', effect: '確認中', provisional: true },
+            { name: '朱名', pack: 'オリジナルパック', type: '配信者', rarity: '確認中', tags: [], cp: 47, stats: '確認中', effect: '確認中', provisional: true },
+            { name: 'けんつめし', pack: 'オリジナルパック', type: '配信者', rarity: '確認中', tags: [], cp: 47, stats: '確認中', effect: '確認中', provisional: true },
+            { name: 'コンプサウルス', pack: 'オリジナルパック', type: '配信者', rarity: '確認中', tags: [], cp: 45, stats: '確認中', effect: '確認中', provisional: true },
+            { name: 'あかめいん', pack: 'オリジナルパック', type: '配信者', rarity: '確認中', tags: [], cp: 43, stats: '確認中', effect: '確認中', provisional: true },
+            { name: 'そあら', pack: 'オリジナルパック', type: '配信者', rarity: '確認中', tags: [], cp: 38, stats: '確認中', effect: '確認中', provisional: true },
+
+            // ■ 一般カード（スターターデッキ：雑談 / FPS / 音楽 / MOBA）
+            { code: 'CH01', name: 'CH01 朝のおはよう雑談 ハル', pack: '一般（スターター）', type: '配信者', rarity: '一般', tags: ['雑談', '飲食店'], cp: 44, stats: '熱血:3 / 同接:2 / 時間:3h', effect: '朝の基本配信の後、＜話題作り＞', provisional: false },
+            { code: 'CH02', name: 'CH02 昼下がりのおしゃべり ミナ', pack: '一般（スターター）', type: '配信者', rarity: '一般', tags: ['雑談', '飲食店'], cp: 58, stats: '熱血:4 / 同接:2 / 時間:4h', effect: '基本配信の後、自宅のほかの味方1人に＜ノリ＞2', provisional: false },
+            { code: 'CH03', name: 'CH03 夜ふかしトーク ソラ', pack: '一般（スターター）', type: '配信者', rarity: '一般', tags: ['雑談', '飲食店'], cp: 61, stats: '熱血:3 / 同接:2 / 時間:5h', effect: '夜の基本配信の後、＜切り抜き＞', provisional: false },
+            { code: 'CH04', name: 'CH04 長時間配信の鉄人 ゲン', pack: '一般（スターター）', type: '配信者', rarity: '一般', tags: ['雑談', '飲食店'], cp: 37, stats: '熱血:3 / 同接:2 / 時間:6h', effect: '＜耐久配信＞＋2h延長で切り抜き動画2枚、疲れ2', provisional: false },
+            { code: 'CH10', name: 'CH10 雑談枠の告知', pack: '一般（スターター）', type: 'エピソード', rarity: '一般', tags: ['雑談'], cp: 46, stats: '使用時間:1h', effect: '次の《雑談》配信後、自宅のほかの配信者全員に＜ノリ＞2', provisional: false },
+            { code: 'CH15', name: 'CH15 配信の切れ目', pack: '一般（スターター）', type: 'リアクション', rarity: '一般', tags: ['雑談'], cp: 51, stats: '使用時間:0h', effect: '味方1人をアンタップ', provisional: false },
+            { code: 'CH18', name: 'CH18 トーク用マイク', pack: '一般（スターター）', type: 'アイテム', rarity: '一般', tags: ['雑談', '音響'], cp: 28, stats: '使用時間:0h', effect: '《雑談》の配信後、自宅のほかの味方1人に＜ノリ＞2', provisional: false },
+            { code: 'CH20', name: 'CH20 定期雑談番組', pack: '一般（スターター）', type: '企画', rarity: '一般', tags: ['雑談', 'レギュラー'], cp: 73, stats: '使用時間:5h', effect: '実力合計7以上で＋5万人。翌日6:00アンタップ', provisional: false },
+            { code: 'FP01', name: 'FP01 夜型スナイパー アオ', pack: '一般（スターター）', type: '配信者', rarity: '一般', tags: ['FPS', '警察'], cp: 51, stats: '熱血:3 / 同接:2 / 時間:4h', effect: '夜の配信の後、＜タイマン＞', provisional: false },
+            { code: 'FP02', name: 'FP02 エースアタッカー トワ', pack: '一般（スターター）', type: '配信者', rarity: '一般', tags: ['FPS'], cp: 61, stats: '熱血:5 / 同接:2 / 時間:4h', effect: '＜耐久配信＞＋2h延長で切り抜き動画2枚、疲れ2', provisional: false },
+            { code: 'FP11', name: 'FP11 オールスター中継', pack: '一般（スターター）', type: '企画', rarity: '一般', tags: ['FPS', '大型'], cp: 73, stats: '使用時間:6h', effect: 'スタジオ限定。熱血合計14以上で収益＋9万円', provisional: false },
+            { code: 'FP22', name: 'FP22 ゲーミングチェア', pack: '一般（スターター）', type: 'アイテム', rarity: '一般', tags: ['FPS'], cp: 27, stats: '使用時間:0h', effect: '詳細効果は確認中', provisional: true }
+        ];
+
+        const typeBadgeColors = {
+            '配信者': 'bg-neon-cyan/20 text-neon-cyan border-neon-cyan/30',
+            '企画': 'bg-neon-magenta/20 text-neon-magenta border-neon-magenta/30',
+            'エピソード': 'bg-neon-gold/20 text-neon-gold border-neon-gold/30',
+            'リアクション': 'bg-purple-500/20 text-purple-300 border-purple-400/30',
+            'アイテム': 'bg-emerald-500/20 text-emerald-300 border-emerald-400/30'
+        };
+
+        const rarityBadgeColors = {
+            'UR': 'bg-gradient-to-r from-amber-400 to-pink-500 text-dark-950',
+            'SR': 'bg-purple-400 text-dark-950',
+            'R': 'bg-sky-400 text-dark-950',
+            '一般': 'bg-gray-700 text-gray-200',
+            '確認中': 'bg-dark-900 border border-white/20 text-gray-400'
+        };
+
+        let activePack = 'all';
+        let activeRarity = 'all';
+        let activeType = 'all';
+        let activeTag = 'all';
+
+        document.getElementById('total-count').textContent = cardData.length;
+
+        function renderCatalog() {
+            const query = document.getElementById('search-input').value.trim().toLowerCase();
+            const grid = document.getElementById('catalog-grid');
+
+            const filtered = cardData.filter(item => {
+                const matchPack = activePack === 'all' || item.pack === activePack;
+                const matchRarity = activeRarity === 'all' || item.rarity === activeRarity;
+                const matchType = activeType === 'all' || item.type === activeType;
+                const matchTag = activeTag === 'all' || item.tags.includes(activeTag);
+                const matchQuery = !query ||
+                    item.name.toLowerCase().includes(query) ||
+                    item.effect.toLowerCase().includes(query) ||
+                    item.pack.toLowerCase().includes(query) ||
+                    item.type.toLowerCase().includes(query) ||
+                    item.rarity.toLowerCase().includes(query) ||
+                    item.tags.some(t => t.toLowerCase().includes(query));
+
+                return matchPack && matchRarity && matchType && matchTag && matchQuery;
+            });
+
+            document.getElementById('result-count').textContent = filtered.length;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-10 rounded-2xl bg-dark-800/60 border border-white/10 text-gray-400 text-sm">条件に一致するカードが見つかりませんでした。</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(item => `
+                <article class="card-hover p-4 rounded-2xl bg-dark-800 border ${item.pack === 'オリジナルパック' ? 'border-neon-gold/30' : 'border-white/10'} flex flex-col justify-between gap-3">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-1.5 mb-2">
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <span class="px-2 py-0.5 rounded text-[10px] font-black ${rarityBadgeColors[item.rarity] || rarityBadgeColors['確認中']}">${item.rarity}</span>
+                                <span class="px-2 py-0.5 rounded border text-[10px] font-bold ${typeBadgeColors[item.type] || 'bg-gray-700 text-white'}">${item.type}</span>
+                                ${item.provisional ? '<span class="px-2 py-0.5 rounded bg-amber-500/15 border border-amber-400/40 text-amber-300 text-[10px] font-bold">※調査中／暫定</span>' : ''}
+                            </div>
+                            <span class="text-xs font-mono font-black text-neon-gold">${item.cp !== null ? `CP ${item.cp}` : 'CP 確認中'}</span>
+                        </div>
+
+                        <h3 class="font-black text-white text-sm sm:text-base leading-snug mb-1.5">${item.name}</h3>
+                        <div class="text-[11px] font-bold text-gray-400 mb-2">${item.pack} ／ ${item.stats}</div>
+                        <p class="text-xs text-gray-200 leading-relaxed bg-dark-900/70 rounded-lg px-3 py-2 border border-white/5">${item.effect}</p>
+                    </div>
+
+                    ${item.tags.length > 0 ? `
+                    <div class="flex flex-wrap gap-1 pt-1">
+                        ${item.tags.map(tag => `<span class="px-2 py-0.5 rounded-full bg-dark-900 text-neon-cyan border border-neon-cyan/20 text-[10px] font-bold">#${tag}</span>`).join('')}
+                    </div>` : ''}
+                </article>
+            `).join('');
+        }
+
+        function setPackFilter(pack) {
+            activePack = pack;
+            document.querySelectorAll('.pack-btn').forEach(btn => {
+                btn.className = btn.dataset.pack === pack
+                    ? 'pack-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-neon-gold text-dark-950 transition'
+                    : 'pack-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-dark-900 border border-white/10 text-gray-300 transition';
+            });
+            renderCatalog();
+        }
+
+        function setRarityFilter(rarity) {
+            activeRarity = rarity;
+            document.querySelectorAll('.rarity-btn').forEach(btn => {
+                btn.className = btn.dataset.rarity === rarity
+                    ? 'rarity-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-neon-cyan text-dark-950 transition'
+                    : 'rarity-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-dark-900 border border-white/10 text-gray-300 transition';
+            });
+            renderCatalog();
+        }
+
+        function setTypeFilter(type) {
+            activeType = type;
+            document.querySelectorAll('.type-btn').forEach(btn => {
+                btn.className = btn.dataset.type === type
+                    ? 'type-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-neon-magenta text-white transition'
+                    : 'type-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-dark-900 border border-white/10 text-gray-300 transition';
+            });
+            renderCatalog();
+        }
+
+        function setTagFilter(tag) {
+            activeTag = tag;
+            document.querySelectorAll('.tag-btn').forEach(btn => {
+                btn.className = btn.dataset.tag === tag
+                    ? 'tag-btn px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-400 text-dark-950 transition'
+                    : 'tag-btn px-3 py-1.5 rounded-full text-xs font-bold bg-dark-900 border border-white/10 text-gray-300 transition';
+            });
+            renderCatalog();
+        }
+
+        function resetFilters() {
+            document.getElementById('search-input').value = '';
+            setPackFilter('all');
+            setRarityFilter('all');
+            setTypeFilter('all');
+            setTagFilter('all');
+        }
+
+        document.getElementById('search-input').addEventListener('input', renderCatalog);
+        renderCatalog();
+    </script>
+</body>
+</html>
