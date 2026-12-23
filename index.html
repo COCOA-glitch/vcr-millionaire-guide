@@ -1,634 +1,683 @@
-html
 <!DOCTYPE html>
-<html lang="ja" class="scroll-smooth">
+<html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MILLIONAIRE 非公式ファンメイド早見表 | VCR STORY</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & Noto Sans JP -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Inter"', '"Noto Sans JP"', 'sans-serif'],
-                    },
-                    colors: {
-                        neon: {
-                            gold: '#f59e0b',
-                            cyan: '#06b6d4',
-                            magenta: '#ec4899',
-                        },
-                        dark: {
-                            950: '#080c14',
-                            900: '#0e1522',
-                            800: '#131c2e',
-                            700: '#1e293b',
-                        }
-                    },
-                    boxShadow: {
-                        'neon-gold': '0 0 18px rgba(245, 158, 11, 0.25)',
-                        'neon-cyan': '0 0 18px rgba(6, 182, 212, 0.25)',
-                        'neon-magenta': '0 0 18px rgba(236, 72, 153, 0.25)',
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body {
-            background-color: #080c14;
-            color: #f3f4f6;
-            background-image:
-                radial-gradient(circle at 12% 8%, rgba(6, 182, 212, 0.12) 0%, transparent 38%),
-                radial-gradient(circle at 88% 22%, rgba(236, 72, 153, 0.11) 0%, transparent 40%),
-                radial-gradient(circle at 50% 85%, rgba(245, 158, 11, 0.08) 0%, transparent 45%);
-        }
-        .bg-grid {
-            background-size: 36px 36px;
-            background-image:
-                linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-        }
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-        .card-hover {
-            transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
-        }
-        .card-hover:hover {
-            transform: translateY(-2px);
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MILLIONAIRE（ミリオネア）非公式ファンメイド早見表</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --surface: #131823;
+      --surface-2: #1b2232;
+      --border: #2a3449;
+      --text: #eef2ff;
+      --muted: #9aa6bf;
+      --gold: #f5c451;
+      --cyan: #38bdf8;
+      --magenta: #e879f9;
+      --green: #34d399;
+      --red: #f87171;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+      background: radial-gradient(circle at top right, #191d32 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 48px;
+    }
+
+    a { color: var(--cyan); }
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Header */
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 14, 20, 0.9);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+    .brand-badge {
+      background: linear-gradient(135deg, var(--gold), #f59e0b);
+      color: #111;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+    nav {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      -webkit-overflow-scrolling: touch;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      white-space: nowrap;
+      transition: 0.2s;
+    }
+    nav a:hover { border-color: var(--cyan); color: var(--cyan); }
+
+    /* Notice Banner */
+    .notice {
+      margin: 16px 0 24px;
+      padding: 12px 16px;
+      border-radius: var(--radius);
+      background: rgba(245, 196, 81, 0.08);
+      border: 1px solid rgba(245, 196, 81, 0.35);
+      font-size: 13px;
+      color: #fde68a;
+    }
+    .notice strong { color: var(--gold); }
+
+    /* Sections */
+    section {
+      margin-bottom: 36px;
+      scroll-margin-top: 76px;
+    }
+    h2 {
+      font-size: 20px;
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    h2::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 18px;
+      border-radius: 2px;
+      background: linear-gradient(180deg, var(--cyan), var(--magenta));
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .subtext {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 0 0 12px;
+    }
+
+    /* Timeline */
+    .timeline-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .tl-btn {
+      flex: 0 0 auto;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13px;
+      transition: 0.2s;
+    }
+    .tl-btn.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(232, 121, 249, 0.25));
+      border-color: var(--cyan);
+      color: #fff;
+    }
+    .tl-detail {
+      margin-top: 12px;
+      padding: 14px;
+      background: var(--surface-2);
+      border-radius: 10px;
+      border-left: 4px solid var(--cyan);
+    }
+    .tl-detail h3 { margin: 0 0 6px; font-size: 16px; color: var(--gold); }
+    .tl-detail p { margin: 0; font-size: 14px; }
+
+    /* CP Calculator */
+    .cp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .field label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 15px;
+    }
+    .cp-result {
+      padding: 14px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .cp-bar-wrap {
+      width: 100%;
+      height: 10px;
+      background: #0b0e14;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .cp-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--green);
+      transition: width 0.25s, background 0.25s;
+    }
+    .status-ok { color: var(--green); font-weight: 700; }
+    .status-ng { color: var(--red); font-weight: 700; }
+
+    /* Card Types */
+    .types-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+    }
+    .type-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .type-box h3 { margin: 0 0 4px; font-size: 15px; color: var(--cyan); }
+    .type-box p { margin: 0; font-size: 13px; color: var(--muted); }
+
+    /* Filters */
+    .filters {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .filters input[type="search"],
+    .filters select {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 14px;
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 13px;
+    }
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .count-badge {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* Card Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .badge {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+    .b-pack { background: rgba(56, 189, 248, 0.14); color: var(--cyan); border-color: rgba(56, 189, 248, 0.3); }
+    .b-type { background: rgba(232, 121, 249, 0.14); color: var(--magenta); border-color: rgba(232, 121, 249, 0.3); }
+    .b-ur { background: rgba(245, 196, 81, 0.18); color: var(--gold); border-color: rgba(245, 196, 81, 0.45); }
+    .b-sr { background: rgba(167, 139, 250, 0.18); color: #c4b5fd; border-color: rgba(167, 139, 250, 0.4); }
+    .b-r { background: rgba(52, 211, 153, 0.14); color: var(--green); border-color: rgba(52, 211, 153, 0.3); }
+    .b-pending { background: rgba(248, 113, 113, 0.15); color: var(--red); border-color: rgba(248, 113, 113, 0.35); }
+    .card-name {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0;
+    }
+    .card-meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .card-effect {
+      font-size: 13px;
+      margin: 0;
+      color: #e2e8f0;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: auto;
+    }
+    .tag {
+      font-size: 11px;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.05);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 18px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
 </head>
-<body id="top" class="bg-grid antialiased selection:bg-neon-cyan selection:text-dark-950">
+<body>
+  <header>
+    <div class="container header-inner">
+      <div class="brand">
+        <span>MILLIONAIRE 早見表</span>
+        <span class="brand-badge">非公式</span>
+      </div>
+      <nav aria-label="ページ内ナビゲーション">
+        <a href="#timeline">タイムライン</a>
+        <a href="#cp-calc">CP計算</a>
+        <a href="#types">カード5種</a>
+        <a href="#cards">カード図鑑</a>
+      </nav>
+    </div>
+  </header>
 
-    <!-- 1. スティッキーヘッダー & ナビゲーション -->
-    <header class="sticky top-0 z-50 backdrop-blur-md bg-dark-950/90 border-b border-white/10">
-        <div class="max-w-6xl mx-auto px-4">
-            <div class="flex items-center justify-between h-14 sm:h-16">
-                <a href="#top" class="flex items-center gap-2.5 shrink-0">
-                    <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-neon-gold via-amber-400 to-neon-magenta flex items-center justify-center font-black text-dark-950 text-lg shadow-neon-gold">M</span>
-                    <div class="leading-tight">
-                        <span class="block font-black tracking-wide text-sm sm:text-base text-white">MILLIONAIRE</span>
-                        <span class="block text-[10px] font-bold text-neon-cyan tracking-wider">非公式ファンメイド早見表</span>
-                    </div>
-                </a>
-                <!-- PC用ナビ -->
-                <nav class="hidden sm:flex items-center gap-1 text-xs font-bold">
-                    <a href="#rules" class="px-3 py-2 rounded-lg text-gray-300 hover:text-neon-gold hover:bg-white/5 transition">ルール概要</a>
-                    <a href="#timeline" class="px-3 py-2 rounded-lg text-gray-300 hover:text-neon-cyan hover:bg-white/5 transition">タイムライン</a>
-                    <a href="#cp-tool" class="px-3 py-2 rounded-lg text-gray-300 hover:text-neon-gold hover:bg-white/5 transition">CP計算</a>
-                    <a href="#cards" class="px-3 py-2 rounded-lg text-gray-300 hover:text-neon-magenta hover:bg-white/5 transition">カード図鑑</a>
-                </nav>
-            </div>
-            <!-- スマホ専用横スクロールナビタブ -->
-            <nav class="flex sm:hidden items-center gap-1.5 pb-2.5 overflow-x-auto no-scrollbar text-xs font-bold">
-                <a href="#rules" class="shrink-0 px-3 py-1.5 rounded-full bg-dark-800 border border-white/10 text-gray-200 active:bg-neon-gold active:text-dark-950">ルール概要</a>
-                <a href="#timeline" class="shrink-0 px-3 py-1.5 rounded-full bg-dark-800 border border-white/10 text-gray-200 active:bg-neon-cyan active:text-dark-950">タイムライン</a>
-                <a href="#cp-tool" class="shrink-0 px-3 py-1.5 rounded-full bg-dark-800 border border-white/10 text-gray-200 active:bg-neon-gold active:text-dark-950">CP計算ツール</a>
-                <a href="#cards" class="shrink-0 px-3 py-1.5 rounded-full bg-dark-800 border border-white/10 text-gray-200 active:bg-neon-magenta active:text-white">カード図鑑</a>
-            </nav>
-        </div>
-    </header>
-
-    <!-- ヘッダー直下の非公式免責バナー -->
-    <div class="bg-amber-500/10 border-b border-neon-gold/30">
-        <div class="max-w-6xl mx-auto px-4 py-3 text-xs sm:text-sm text-amber-200/95 leading-relaxed">
-            <span class="inline-block px-2 py-0.5 mr-1.5 rounded bg-neon-gold text-dark-950 font-black text-[10px] align-middle">非公式</span>
-            本ページは非公式のファン作成マニュアルであり、公式・運営様とは一切関係ありません。ルールの誤り・カードの追加情報・削除依頼等はX（<a href="#footer" class="underline font-bold text-neon-gold hover:text-amber-300">@あなたのID</a>）までご連絡ください。
-        </div>
+  <main class="container">
+    <div class="notice">
+      <strong>【非公式・ファンメイド】</strong>
+      本ページはVCR STORYのカードゲーム『MILLIONAIRE（ミリオネア）』を個人で整理した非公式早見表です。公式・運営・出演者様とは一切関係ありません。ルールの誤り・追加情報・削除依頼等はX（@あなたのID）までご連絡ください。
     </div>
 
-    <!-- ヒーローセクション -->
-    <section class="relative py-10 sm:py-14 border-b border-white/10">
-        <div class="max-w-6xl mx-auto px-4 text-center">
-            <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-neon-gold via-yellow-200 to-neon-magenta mb-3">
-                MILLIONAIRE<br class="sm:hidden"> 非公式マニュアル
-            </h1>
-            <p class="text-sm sm:text-base text-gray-300 font-medium max-w-2xl mx-auto mb-6">
-                VCR STORYのオリジナルカードゲーム『MILLIONAIRE（ミリオネア）』のルール・タイムライン・CP計算・カード図鑑をスマホで見やすくまとめたファンメイド早見表です。
-            </p>
-            <div class="flex flex-wrap justify-center gap-2 sm:gap-3 text-xs sm:text-sm font-bold">
-                <span class="px-3.5 py-2 rounded-xl bg-dark-800 border border-white/10 text-neon-gold">🏆 視聴者100万人で勝利</span>
-                <span class="px-3.5 py-2 rounded-xl bg-dark-800 border border-white/10 text-neon-cyan">🃏 40枚 / 同名3枚まで</span>
-                <span class="px-3.5 py-2 rounded-xl bg-dark-800 border border-white/10 text-emerald-400">⚡ CP上限 2400</span>
-                <span class="px-3.5 py-2 rounded-xl bg-dark-800 border border-white/10 text-neon-magenta">⏱ 6時〜26時（最長10日）</span>
-            </div>
-        </div>
+    <!-- 1. Timeline -->
+    <section id="timeline">
+      <h2>1日のタイムライン（6時〜26時）</h2>
+      <div class="panel">
+        <p class="subtext">時間帯をタップすると、そのフェーズで行う主な行動を確認できます。</p>
+        <div class="timeline-bar" id="timelineBar"></div>
+        <div class="tl-detail" id="timelineDetail"></div>
+      </div>
     </section>
 
-    <main class="max-w-6xl mx-auto px-4 py-10 sm:py-12 space-y-14 sm:space-y-18">
-
-        <!-- 1. ルール概要 -->
-        <section id="rules" class="scroll-mt-28">
-            <div class="mb-5">
-                <div class="flex items-center gap-2 mb-1">
-                    <span class="px-2 py-0.5 rounded bg-neon-gold/20 text-neon-gold font-black text-xs">01</span>
-                    <h2 class="text-xl sm:text-3xl font-black text-white">ルール概要</h2>
-                </div>
-                <p class="text-xs sm:text-sm text-gray-400">初めて観戦・プレイする方でも押さえておきたい基本の4ポイント。</p>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-                <div class="card-hover p-4 sm:p-5 rounded-2xl bg-dark-800 border border-neon-gold/30">
-                    <div class="text-xs font-bold text-neon-gold mb-1">勝利条件</div>
-                    <div class="text-xl font-black text-white mb-1.5">視聴者 100万人</div>
-                    <p class="text-xs text-gray-300 leading-relaxed">最長10日間のうちに、先に視聴者（登録者）100万人を達成したプレイヤーの勝利。</p>
-                </div>
-                <div class="card-hover p-4 sm:p-5 rounded-2xl bg-dark-800 border border-neon-cyan/30">
-                    <div class="text-xs font-bold text-neon-cyan mb-1">デッキ枚数・制限</div>
-                    <div class="text-xl font-black text-white mb-1.5">40枚 / 同名3枚</div>
-                    <p class="text-xs text-gray-300 leading-relaxed">デッキはぴったり40枚構成。同じ名前のカードは最大3枚まで採用できます。</p>
-                </div>
-                <div class="card-hover p-4 sm:p-5 rounded-2xl bg-dark-800 border border-emerald-400/30">
-                    <div class="text-xs font-bold text-emerald-400 mb-1">コスト上限</div>
-                    <div class="text-xl font-black text-white mb-1.5">合計 2400 CP</div>
-                    <p class="text-xs text-gray-300 leading-relaxed">40枚のカードパワー（CP）合計が2400以下になるように構築します。</p>
-                </div>
-                <div class="card-hover p-4 sm:p-5 rounded-2xl bg-dark-800 border border-neon-magenta/30">
-                    <div class="text-xs font-bold text-neon-magenta mb-1">試合時間</div>
-                    <div class="text-xl font-black text-white mb-1.5">6時〜26時 × 最長10日</div>
-                    <p class="text-xs text-gray-300 leading-relaxed">1日は6時スタート、26時終了。配信や企画で時間を使いながら進行します。</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- 2. インタラクティブ・タイムライン -->
-        <section id="timeline" class="scroll-mt-28">
-            <div class="mb-5">
-                <div class="flex items-center gap-2 mb-1">
-                    <span class="px-2 py-0.5 rounded bg-neon-cyan/20 text-neon-cyan font-black text-xs">02</span>
-                    <h2 class="text-xl sm:text-3xl font-black text-white">1日のタイムライン（6時〜26時）</h2>
-                </div>
-                <p class="text-xs sm:text-sm text-gray-400">時間帯ボタンを横スクロール・タップすると、各フェーズの解説が表示されます。</p>
-            </div>
-
-            <div class="bg-dark-800/90 border border-white/10 rounded-2xl p-4 sm:p-6 shadow-xl">
-                <div class="flex gap-2 overflow-x-auto no-scrollbar pb-3 mb-4" role="tablist" aria-label="1日の時間帯">
-                    <button onclick="selectTime('t6')" id="btn-t6" class="time-btn shrink-0 min-w-[104px] sm:min-w-[124px] px-3 py-3 rounded-xl bg-gradient-to-br from-neon-gold to-amber-400 text-dark-950 font-black text-left transition ring-2 ring-white shadow-neon-gold">
-                        <div class="text-[10px] opacity-80 font-bold">朝 / ドロー</div>
-                        <div class="text-base sm:text-lg leading-tight">6:00〜</div>
-                    </button>
-                    <button onclick="selectTime('t9')" id="btn-t9" class="time-btn shrink-0 min-w-[104px] sm:min-w-[124px] px-3 py-3 rounded-xl bg-dark-900 border border-white/15 text-gray-200 font-bold text-left transition opacity-80">
-                        <div class="text-[10px] text-neon-cyan font-bold">午前</div>
-                        <div class="text-base sm:text-lg leading-tight">9:00〜</div>
-                    </button>
-                    <button onclick="selectTime('t12')" id="btn-t12" class="time-btn shrink-0 min-w-[104px] sm:min-w-[124px] px-3 py-3 rounded-xl bg-dark-900 border border-white/15 text-gray-200 font-bold text-left transition opacity-80">
-                        <div class="text-[10px] text-neon-gold font-bold">昼 / ドロー</div>
-                        <div class="text-base sm:text-lg leading-tight">12:00〜</div>
-                    </button>
-                    <button onclick="selectTime('t15')" id="btn-t15" class="time-btn shrink-0 min-w-[104px] sm:min-w-[124px] px-3 py-3 rounded-xl bg-dark-900 border border-white/15 text-gray-200 font-bold text-left transition opacity-80">
-                        <div class="text-[10px] text-amber-400 font-bold">午後</div>
-                        <div class="text-base sm:text-lg leading-tight">15:00〜</div>
-                    </button>
-                    <button onclick="selectTime('t19')" id="btn-t19" class="time-btn shrink-0 min-w-[104px] sm:min-w-[124px] px-3 py-3 rounded-xl bg-dark-900 border border-white/15 text-gray-200 font-bold text-left transition opacity-80">
-                        <div class="text-[10px] text-neon-magenta font-bold">夜 / 黄金帯</div>
-                        <div class="text-base sm:text-lg leading-tight">19:00〜</div>
-                    </button>
-                    <button onclick="selectTime('t22')" id="btn-t22" class="time-btn shrink-0 min-w-[104px] sm:min-w-[124px] px-3 py-3 rounded-xl bg-dark-900 border border-white/15 text-gray-200 font-bold text-left transition opacity-80">
-                        <div class="text-[10px] text-pink-400 font-bold">夜後半</div>
-                        <div class="text-base sm:text-lg leading-tight">22:00〜</div>
-                    </button>
-                    <button onclick="selectTime('t24')" id="btn-t24" class="time-btn shrink-0 min-w-[104px] sm:min-w-[124px] px-3 py-3 rounded-xl bg-dark-900 border border-white/15 text-gray-200 font-bold text-left transition opacity-80">
-                        <div class="text-[10px] text-purple-300 font-bold">深夜 / 締切</div>
-                        <div class="text-base sm:text-lg leading-tight">24:00〜26:00</div>
-                    </button>
-                </div>
-
-                <!-- 時間帯詳細 -->
-                <div id="time-detail" class="p-4 sm:p-5 rounded-xl bg-dark-900 border border-neon-cyan/40"></div>
-            </div>
-        </section>
-
-        <!-- 3. 簡易CP計算ツール -->
-        <section id="cp-tool" class="scroll-mt-28">
-            <div class="mb-5">
-                <div class="flex items-center gap-2 mb-1">
-                    <span class="px-2 py-0.5 rounded bg-neon-gold/20 text-neon-gold font-black text-xs">03</span>
-                    <h2 class="text-xl sm:text-3xl font-black text-white">簡易CP計算ツール</h2>
-                </div>
-                <p class="text-xs sm:text-sm text-gray-400">カード枚数と平均CPから、上限 <strong>2400 CP</strong> への収まりと残りCPをリアルタイムに計算します。</p>
-            </div>
-
-            <div class="p-5 sm:p-6 rounded-2xl bg-dark-800/95 border border-neon-gold/40 shadow-neon-gold">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
-                    <div>
-                        <label for="card-count" class="block text-xs font-bold text-gray-300 mb-1.5">カード枚数（1〜40枚）</label>
-                        <input type="number" id="card-count" min="1" max="40" value="40" class="w-full px-4 py-3 rounded-xl bg-dark-900 border border-white/20 text-white font-mono text-lg focus:outline-none focus:border-neon-gold">
-                    </div>
-                    <div>
-                        <label for="avg-cp" class="block text-xs font-bold text-gray-300 mb-1.5">1枚あたりの平均CP</label>
-                        <input type="number" id="avg-cp" min="0" max="500" value="60" class="w-full px-4 py-3 rounded-xl bg-dark-900 border border-white/20 text-white font-mono text-lg focus:outline-none focus:border-neon-gold">
-                    </div>
-                </div>
-
-                <!-- ゲージ表示 -->
-                <div class="mb-4">
-                    <div class="flex justify-between text-xs font-bold mb-1.5">
-                        <span id="cp-status-text" class="text-emerald-400">2400 CPに収まっています！</span>
-                        <span class="font-mono text-white"><span id="total-cp">2,400</span> / 2,400 CP</span>
-                    </div>
-                    <div class="w-full h-4 bg-dark-900 rounded-full overflow-hidden border border-white/10">
-                        <div id="cp-bar" class="h-full bg-gradient-to-r from-neon-cyan to-neon-gold transition-all duration-300" style="width: 100%;"></div>
-                    </div>
-                </div>
-
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-3 border-t border-white/10 text-sm">
-                    <div>
-                        <span class="text-gray-400">残り使えるCP：</span>
-                        <span id="remaining-cp" class="font-mono font-black text-xl text-neon-gold">0</span>
-                    </div>
-                    <div id="per-card-hint" class="text-xs text-gray-400 font-bold">
-                        ※40枚すべて平均60CPでちょうど上限2400になります
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 4. カード図鑑＆検索・複合フィルタ -->
-        <section id="cards" class="scroll-mt-28">
-            <div class="mb-5">
-                <div class="flex items-center gap-2 mb-1">
-                    <span class="px-2 py-0.5 rounded bg-neon-magenta/20 text-neon-magenta font-black text-xs">04</span>
-                    <h2 class="text-xl sm:text-3xl font-black text-white">カード図鑑＆検索・複合フィルタ</h2>
-                </div>
-                <p class="text-xs sm:text-sm text-gray-400">
-                    一般（スターター）とオリジナルパック（第1弾：2026/12/15・400万円 ／ 第2弾「物語の伝承」：2026/12/18・400万円 ※各1パック5枚入・5%でFoil）の収録データを絞り込めます。
-                </p>
-            </div>
-
-            <!-- 情報提供の呼びかけ案内 -->
-            <div class="mb-4 p-3.5 sm:p-4 rounded-2xl bg-neon-cyan/10 border border-neon-cyan/30 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <div class="text-xs sm:text-sm text-cyan-100 leading-relaxed">
-                    <span class="inline-block px-2 py-0.5 mr-1.5 rounded bg-neon-cyan text-dark-950 font-black text-[10px] align-middle">情報募集中</span>
-                    「※調査中／暫定」バッジのカードは弾数や詳細効果などを確認中です。お持ちのカード情報があれば、X（<strong>@あなたのID</strong>）のリプ・DMで教えていただけると助かります！
-                </div>
-            </div>
-
-            <!-- フィルタパネル -->
-            <div class="bg-dark-800/85 border border-white/10 rounded-2xl p-4 sm:p-5 space-y-4 mb-5">
-                <!-- キーワード検索 -->
-                <div>
-                    <input type="text" id="search-input" placeholder="🔍 キーワード検索（例: 橘ひなの, CH01, マイク, ノリ, ロールプレイ）" class="w-full px-4 py-3 rounded-xl bg-dark-900 border border-white/20 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-neon-cyan">
-                </div>
-
-                <!-- パック／収録区分フィルタ -->
-                <div>
-                    <div class="text-[11px] font-bold text-gray-400 mb-2">パック／収録区分</div>
-                    <div class="flex flex-wrap gap-1.5" id="pack-filters">
-                        <button onclick="setPackFilter('all')" data-pack="all" class="pack-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-neon-gold text-dark-950 transition">すべて</button>
-                        <button onclick="setPackFilter('一般（スターター）')" data-pack="一般（スターター）" class="pack-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-dark-900 border border-white/10 text-gray-300 transition">一般（スターター）</button>
-                        <button onclick="setPackFilter('オリジナルパック')" data-pack="オリジナルパック" class="pack-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-dark-900 border border-white/10 text-gray-300 transition">第1弾・第2弾パック（物語の伝承含む）</button>
-                    </div>
-                </div>
-
-                <!-- レアリティフィルタ -->
-                <div>
-                    <div class="text-[11px] font-bold text-gray-400 mb-2">レアリティ</div>
-                    <div class="flex flex-wrap gap-1.5" id="rarity-filters">
-                        <button onclick="setRarityFilter('all')" data-rarity="all" class="rarity-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-neon-cyan text-dark-950 transition">すべて</button>
-                        <button onclick="setRarityFilter('UR')" data-rarity="UR" class="rarity-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-dark-900 border border-white/10 text-gray-300 transition">UR</button>
-                        <button onclick="setRarityFilter('SR')" data-rarity="SR" class="rarity-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-dark-900 border border-white/10 text-gray-300 transition">SR</button>
-                        <button onclick="setRarityFilter('R')" data-rarity="R" class="rarity-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-dark-900 border border-white/10 text-gray-300 transition">R</button>
-                        <button onclick="setRarityFilter('一般')" data-rarity="一般" class="rarity-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-dark-900 border border-white/10 text-gray-300 transition">一般</button>
-                    </div>
-                </div>
-
-                <!-- カード5種フィルタ -->
-                <div>
-                    <div class="text-[11px] font-bold text-gray-400 mb-2">カード5種</div>
-                    <div class="flex flex-wrap gap-1.5" id="type-filters">
-                        <button onclick="setTypeFilter('all')" data-type="all" class="type-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-neon-magenta text-white transition">すべて</button>
-                        <button onclick="setTypeFilter('配信者')" data-type="配信者" class="type-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-dark-900 border border-white/10 text-gray-300 transition">配信者</button>
-                        <button onclick="setTypeFilter('企画')" data-type="企画" class="type-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-dark-900 border border-white/10 text-gray-300 transition">企画</button>
-                        <button onclick="setTypeFilter('エピソード')" data-type="エピソード" class="type-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-dark-900 border border-white/10 text-gray-300 transition">エピソード</button>
-                        <button onclick="setTypeFilter('リアクション')" data-type="リアクション" class="type-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-dark-900 border border-white/10 text-gray-300 transition">リアクション</button>
-                        <button onclick="setTypeFilter('アイテム')" data-type="アイテム" class="type-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-dark-900 border border-white/10 text-gray-300 transition">アイテム</button>
-                    </div>
-                </div>
-
-                <!-- ジャンルタグフィルタ -->
-                <div>
-                    <div class="text-[11px] font-bold text-gray-400 mb-2">ジャンルタグ</div>
-                    <div class="flex flex-wrap gap-1.5" id="tag-filters">
-                        <button onclick="setTagFilter('all')" data-tag="all" class="tag-btn px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-400 text-dark-950 transition">すべて</button>
-                        <button onclick="setTagFilter('雑談')" data-tag="雑談" class="tag-btn px-3 py-1.5 rounded-full text-xs font-bold bg-dark-900 border border-white/10 text-gray-300 transition">雑談</button>
-                        <button onclick="setTagFilter('FPS')" data-tag="FPS" class="tag-btn px-3 py-1.5 rounded-full text-xs font-bold bg-dark-900 border border-white/10 text-gray-300 transition">FPS</button>
-                        <button onclick="setTagFilter('音楽')" data-tag="音楽" class="tag-btn px-3 py-1.5 rounded-full text-xs font-bold bg-dark-900 border border-white/10 text-gray-300 transition">音楽</button>
-                        <button onclick="setTagFilter('MOBA')" data-tag="MOBA" class="tag-btn px-3 py-1.5 rounded-full text-xs font-bold bg-dark-900 border border-white/10 text-gray-300 transition">MOBA</button>
-                        <button onclick="setTagFilter('飲食店')" data-tag="飲食店" class="tag-btn px-3 py-1.5 rounded-full text-xs font-bold bg-dark-900 border border-white/10 text-gray-300 transition">飲食店</button>
-                        <button onclick="setTagFilter('警察')" data-tag="警察" class="tag-btn px-3 py-1.5 rounded-full text-xs font-bold bg-dark-900 border border-white/10 text-gray-300 transition">警察</button>
-                        <button onclick="setTagFilter('ロールプレイ')" data-tag="ロールプレイ" class="tag-btn px-3 py-1.5 rounded-full text-xs font-bold bg-dark-900 border border-white/10 text-gray-300 transition">ロールプレイ</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 件数＆リセット -->
-            <div class="flex items-center justify-between text-xs text-gray-400 mb-3 px-1">
-                <span>表示中：<strong id="result-count" class="text-white">0</strong> 件 / 全 <span id="total-count">0</span> 件</span>
-                <button onclick="resetFilters()" class="text-neon-cyan hover:underline font-bold">フィルタをすべてリセット</button>
-            </div>
-
-            <!-- カード一覧グリッド（スマホ1カラム、タブレット2カラム、PC3カラム） -->
-            <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
-        </section>
-
-    </main>
-
-    <!-- フッター -->
-    <footer id="footer" class="border-t border-white/10 bg-dark-950 py-10 mt-14">
-        <div class="max-w-6xl mx-auto px-4 text-center space-y-4">
-            <div class="font-black tracking-widest text-lg text-white">MILLIONAIRE 非公式ファンメイド早見表</div>
-            <p class="text-xs sm:text-sm text-amber-200/90 leading-relaxed max-w-2xl mx-auto bg-amber-500/10 border border-neon-gold/30 rounded-xl px-4 py-3">
-                本ページは非公式のファン作成マニュアルであり、公式・運営様とは一切関係ありません。ルールの誤り・カードの追加情報・削除依頼等はX（<strong>@あなたのID</strong>）までご連絡ください。
-            </p>
-            <div class="pt-2">
-                <a href="#top" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-dark-800 border border-white/15 text-xs font-bold text-gray-200 hover:border-neon-cyan hover:text-neon-cyan transition">
-                    ↑ トップへ戻る
-                </a>
-            </div>
+    <!-- 2. CP Calculator -->
+    <section id="cp-calc">
+      <h2>簡易CP計算ツール（上限 2,400）</h2>
+      <div class="panel">
+        <p class="subtext">デッキ枚数と平均CPから合計CPを試算し、2,400の上限に収まっているか確認できます。</p>
+        <div class="cp-grid">
+          <div class="field">
+            <label for="cardCount">カード枚数（枚）</label>
+            <input type="number" id="cardCount" min="0" max="100" value="40" />
+          </div>
+          <div class="field">
+            <label for="avgCp">1枚あたりの平均CP</label>
+            <input type="number" id="avgCp" min="0" max="500" value="55" />
+          </div>
+          <div class="field">
+            <label for="bonusCp">追加調整・高コスト分（CP）</label>
+            <input type="number" id="bonusCp" min="0" max="2400" value="0" />
+          </div>
         </div>
+        <div class="cp-result">
+          <div>合計CP：<strong id="totalCpText">2,200</strong> / 2,400</div>
+          <div id="cpStatusText" class="status-ok">上限内（残り 200 CP）</div>
+          <div class="cp-bar-wrap">
+            <div class="cp-bar" id="cpBar"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Card Types -->
+    <section id="types">
+      <h2>カードの5つの種類</h2>
+      <div class="types-grid">
+        <div class="type-box">
+          <h3>配信者</h3>
+          <p>場に配置して配信・企画を行う主役カード。「熱血」「同接」「使用時間」などのステータスを持つ。</p>
+        </div>
+        <div class="type-box">
+          <h3>企画</h3>
+          <p>スタジオ枠などで開催し、大きく登録者・収益を伸ばすイベントカード。相手もゲスト参加可能。</p>
+        </div>
+        <div class="type-box">
+          <h3>エピソード</h3>
+          <p>1h〜3hを消費して発動する単発効果カード。告知、バフ、仲間呼び出しなど。</p>
+        </div>
+        <div class="type-box">
+          <h3>リアクション</h3>
+          <p>0hで相手や自分の動きに合わせて使えるカウンター・対応カード。</p>
+        </div>
+        <div class="type-box">
+          <h3>アイテム</h3>
+          <p>0hで使える装備・サポート系カード（マイク、ゲーミングチェアなど）。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Card Database -->
+    <section id="cards">
+      <h2>カード図鑑（28件収録）</h2>
+      <div class="panel">
+        <p class="subtext">
+          ※現在、カード効果を順次更新中です。「※調査中／暫定」のカードの正確な情報をお持ちの方は、ぜひX（@あなたのID）までリプで教えてください！
+        </p>
+
+        <div class="filters">
+          <input type="search" id="searchInput" placeholder="カード名・効果で検索..." />
+          <select id="packFilter">
+            <option value="">すべてのパック</option>
+            <option value="第1弾">第1弾（2026/12/15）</option>
+            <option value="第2弾">第2弾 物語の伝承（2026/12/18）</option>
+            <option value="オリジナル">オリジナル（弾数確認中）</option>
+            <option value="一般">一般（スターター）</option>
+          </select>
+          <select id="rarityFilter">
+            <option value="">すべてのレアリティ</option>
+            <option value="UR">UR</option>
+            <option value="SR">SR</option>
+            <option value="R">R</option>
+            <option value="一般">一般</option>
+          </select>
+          <select id="typeFilter">
+            <option value="">すべてのカード種別</option>
+            <option value="配信者">配信者</option>
+            <option value="企画">企画</option>
+            <option value="エピソード">エピソード</option>
+            <option value="リアクション">リアクション</option>
+            <option value="アイテム">アイテム</option>
+          </select>
+          <select id="tagFilter">
+            <option value="">すべてのタグ</option>
+            <option value="雑談">雑談</option>
+            <option value="FPS">FPS</option>
+            <option value="音楽">音楽</option>
+            <option value="MOBA">MOBA</option>
+            <option value="飲食店">飲食店</option>
+            <option value="警察">警察</option>
+          </select>
+        </div>
+
+        <div class="filter-row">
+          <label class="toggle-label">
+            <input type="checkbox" id="hidePending" checked />
+            <span>調査中／暫定カードを隠す（確認済みのみ表示）</span>
+          </label>
+          <div class="count-badge" id="resultCount">表示中：0件</div>
+        </div>
+
+        <div class="card-grid" id="cardGrid"></div>
+      </div>
+    </section>
+
+    <!-- 動画埋め込み枠（現在非表示：将来使う場合はコメントを外して VIDEO_ID を置換）
+    <section id="video">
+      <h2>イメージ動画</h2>
+      <div class="panel">
+        <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:10px;">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/VIDEO_ID"
+            title="MILLIONAIRE 解説動画"
+            style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </section>
+    -->
+
+    <footer>
+      <p>
+        VCR STORY『MILLIONAIRE』非公式ファンメイド早見表｜制作：@あなたのID<br />
+        記載の名称・仕様等は有志まとめ等をもとに整理した参考情報です。権利者様からの削除・修正要請があれば速やかに対応いたします。
+      </p>
     </footer>
+  </main>
 
-    <script>
-        // 1. タイムラインデータ（6時〜26時）
-        const timeData = {
-            t6: {
-                title: '朝 6:00 〜 8:59',
-                badge: 'ドローあり (6:00)',
-                badgeColor: 'bg-sky-500/20 text-sky-300 border-sky-400/40',
-                desc: '1日のスタート。6時にカードをドロー＆アンタップします。自宅枠で朝の基本配信（CH01など）を始めるか、スタジオ枠へ移動して企画の仕込みを始めましょう。'
-            },
-            t9: {
-                title: '午前 9:00 〜 11:59',
-                badge: '立ち上がり',
-                badgeColor: 'bg-cyan-500/20 text-cyan-300 border-cyan-400/40',
-                desc: '昼のドローに向けて盤面を整える時間帯。消費時間の短いエピソード（1h〜）や0hのアイテム装備で配信者を強化できます。'
-            },
-            t12: {
-                title: '昼 12:00 〜 14:59',
-                badge: 'ドローあり (12:00)',
-                badgeColor: 'bg-amber-500/20 text-amber-300 border-amber-400/40',
-                desc: '2回目のドローが発生。手札が増えるため、消費時間3〜6hの「企画」や昼の基本配信（CH02など）を本格的に動かしやすくなります。'
-            },
-            t15: {
-                title: '午後 15:00 〜 18:59',
-                badge: '中盤戦',
-                badgeColor: 'bg-orange-500/20 text-orange-300 border-orange-400/40',
-                desc: 'スタジオ企画へのゲスト参加や、リアクション（0h）での差し合いが熱くなる時間帯。相手の残り時間や疲れの状態にも注目しましょう。'
-            },
-            t19: {
-                title: '夜 19:00 〜 21:59',
-                badge: 'ゴールデンタイム',
-                badgeColor: 'bg-fuchsia-500/20 text-fuchsia-300 border-fuchsia-400/40',
-                desc: '1日の中で最も盛り上がる主力時間帯。夜の基本配信（CH03 / FP01）や大型企画を合わせて、一気に視聴者100万人を目指します。'
-            },
-            t22: {
-                title: '夜後半 22:00 〜 23:59',
-                badge: '終盤戦',
-                badgeColor: 'bg-pink-500/20 text-pink-300 border-pink-400/40',
-                desc: '26時までの残り時間が少なくなってきます。3〜6hの大型行動が入るか計算しながら、無理のない立ち回りを選択します。'
-            },
-            t24: {
-                title: '深夜 24:00 〜 26:00',
-                badge: '1日の締切 (26:00)',
-                badgeColor: 'bg-purple-500/20 text-purple-300 border-purple-400/40',
-                desc: '26時で1日が終了します。残った時間で1hのエピソードや0hのアイテム・リアクションを使い切るか、「手番の終了」を選びましょう。'
-            }
-        };
+  <script>
+    // タイムラインデータ
+    const timelineSteps = [
+      { time: "06:00 - 09:00", title: "朝枠・準備フェーズ", desc: "1日の始まり。ドローや手札の整理、朝活配信の配置、＜疲れ＞の管理を確認します。" },
+      { time: "09:00 - 12:00", title: "午前配信フェーズ", desc: "雑談や軽いエピソードカードを使って土台づくり。同接と収益をコツコツ積み上げます。" },
+      { time: "12:00 - 15:00", title: "昼枠・展開フェーズ", desc: "中盤の展開。タグシナジー（雑談・飲食店・FPS等）を意識して配信者を並べます。" },
+      { time: "15:00 - 18:00", title: "夕方・企画準備フェーズ", desc: "大型企画に向けたバフやアイテム（0h）の温存・使用タイミングを見極める時間帯。" },
+      { time: "18:00 - 21:00", title: "ゴールデンタイム", desc: "登録者・同接が最も伸びやすい勝負所。企画カードや主力配信者の効果を一気に展開します。" },
+      { time: "21:00 - 24:00", title: "深夜前・応酬フェーズ", desc: "リアクション（0h）でのカウンターや妨害・防御の駆け引きが激しくなる時間帯。" },
+      { time: "24:00 - 26:00", title: "延長戦・締めフェーズ", desc: "残り時間（h）を使い切って最終スコアを確定。翌日に疲れを残さない立ち回りも重要です。" }
+    ];
 
-        function selectTime(key) {
-            const data = timeData[key];
-            const detailEl = document.getElementById('time-detail');
-            detailEl.innerHTML = `
-                <div class="flex flex-wrap items-center gap-2.5 mb-2">
-                    <h3 class="text-lg sm:text-xl font-black text-white">${data.title}</h3>
-                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${data.badgeColor}">${data.badge}</span>
-                </div>
-                <p class="text-xs sm:text-sm text-gray-200 leading-relaxed">${data.desc}</p>
-            `;
+    const timelineBar = document.getElementById("timelineBar");
+    const timelineDetail = document.getElementById("timelineDetail");
 
-            document.querySelectorAll('.time-btn').forEach(btn => {
-                btn.className = 'time-btn shrink-0 min-w-[104px] sm:min-w-[124px] px-3 py-3 rounded-xl bg-dark-900 border border-white/15 text-gray-200 font-bold text-left transition opacity-80';
-            });
-            const activeBtn = document.getElementById(`btn-${key}`);
-            activeBtn.className = 'time-btn shrink-0 min-w-[104px] sm:min-w-[124px] px-3 py-3 rounded-xl bg-gradient-to-br from-neon-gold to-amber-400 text-dark-950 font-black text-left transition ring-2 ring-white shadow-neon-gold';
+    function renderTimeline(activeIndex = 0) {
+      timelineBar.innerHTML = "";
+      timelineSteps.forEach((step, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tl-btn" + (idx === activeIndex ? " active" : "");
+        btn.textContent = step.time;
+        btn.addEventListener("click", () => renderTimeline(idx));
+        timelineBar.appendChild(btn);
+      });
+      const current = timelineSteps[activeIndex];
+      timelineDetail.innerHTML = `<h3>${current.time}｜${current.title}</h3><p>${current.desc}</p>`;
+    }
+    renderTimeline(0);
+
+    // CP計算ツール
+    const cardCountEl = document.getElementById("cardCount");
+    const avgCpEl = document.getElementById("avgCp");
+    const bonusCpEl = document.getElementById("bonusCp");
+    const totalCpText = document.getElementById("totalCpText");
+    const cpStatusText = document.getElementById("cpStatusText");
+    const cpBar = document.getElementById("cpBar");
+
+    function updateCpCalc() {
+      const count = Math.max(0, Number(cardCountEl.value) || 0);
+      const avg = Math.max(0, Number(avgCpEl.value) || 0);
+      const bonus = Math.max(0, Number(bonusCpEl.value) || 0);
+      const total = count * avg + bonus;
+      const limit = 2400;
+      const pct = Math.min(100, (total / limit) * 100);
+
+      totalCpText.textContent = total.toLocaleString();
+      cpBar.style.width = `${pct}%`;
+
+      if (total <= limit) {
+        cpStatusText.textContent = `上限内（残り ${(limit - total).toLocaleString()} CP）`;
+        cpStatusText.className = "status-ok";
+        cpBar.style.background = "var(--green)";
+      } else {
+        cpStatusText.textContent = `上限超過（+${(total - limit).toLocaleString()} CP）`;
+        cpStatusText.className = "status-ng";
+        cpBar.style.background = "var(--red)";
+      }
+    }
+    [cardCountEl, avgCpEl, bonusCpEl].forEach(el => el.addEventListener("input", updateCpCalc));
+    updateCpCalc();
+
+    // カードデータ（全28件：ライバーカード16件＋一般スターター系12件）
+    const cards = [
+      // ライバーカード（16件）
+      { name: "家入ポポ", pack: "オリジナル", rarity: "SR", type: "配信者", cp: "-", tags: ["雑談"], effect: "自宅のほかの味方全員の＜疲れ＞を1つずつ取り除く。", pending: false },
+      { name: "伝説のナイフハート 橘ひなの", pack: "第1弾", rarity: "UR", type: "配信者", cp: "-", tags: ["FPS"], effect: "詳細効果は確認中。", pending: true },
+      { name: "平岩康佑", pack: "第1弾", rarity: "UR", type: "配信者", cp: "-", tags: ["雑談"], effect: "詳細効果は確認中。", pending: true },
+      { name: "夜の歌姫 KAWAII CLUB", pack: "第1弾", rarity: "UR", type: "配信者", cp: "-", tags: ["音楽"], effect: "詳細効果は確認中。", pending: true },
+      { name: "色彩の使い手 けんき", pack: "第1弾", rarity: "UR", type: "配信者", cp: "-", tags: ["FPS"], effect: "詳細効果は確認中。", pending: true },
+      { name: "プロ転売ヤー 笹木咲", pack: "第2弾", rarity: "UR", type: "配信者", cp: "-", tags: ["雑談"], effect: "詳細効果は確認中。", pending: true },
+      { name: "除夜のケツ 夕刻ロベル", pack: "第2弾", rarity: "UR", type: "配信者", cp: "-", tags: ["雑談"], effect: "詳細効果は確認中。", pending: true },
+      { name: "銀色の稲妻 関優太", pack: "第2弾", rarity: "UR", type: "配信者", cp: "-", tags: ["FPS"], effect: "詳細効果は確認中。", pending: true },
+      { name: "藍沢エマ", pack: "オリジナル", rarity: "R", type: "配信者", cp: "35", tags: ["FPS"], effect: "CP35。詳細効果は確認中。", pending: true },
+      { name: "でかいけつで解決 千燈ゆうひ", pack: "オリジナル", rarity: "SR", type: "配信者", cp: "74", tags: ["MOBA"], effect: "CP74。詳細効果・レアリティは暫定。", pending: true },
+      { name: "わいわい", pack: "オリジナル", rarity: "SR", type: "配信者", cp: "63", tags: ["雑談"], effect: "CP63。詳細効果・レアリティは暫定。", pending: true },
+      { name: "朱名", pack: "オリジナル", rarity: "R", type: "配信者", cp: "47", tags: ["FPS"], effect: "CP47。詳細効果・レアリティは暫定。", pending: true },
+      { name: "けんつめし", pack: "オリジナル", rarity: "R", type: "配信者", cp: "47", tags: ["雑談"], effect: "CP47。詳細効果・レアリティは暫定。", pending: true },
+      { name: "コンプサウルス", pack: "オリジナル", rarity: "R", type: "配信者", cp: "45", tags: ["飲食店"], effect: "CP45。詳細効果・レアリティは暫定。", pending: true },
+      { name: "あかめいん", pack: "オリジナル", rarity: "R", type: "配信者", cp: "43", tags: ["FPS"], effect: "CP43。詳細効果・レアリティは暫定。", pending: true },
+      { name: "そあら", pack: "オリジナル", rarity: "R", type: "配信者", cp: "38", tags: ["音楽"], effect: "CP38。詳細効果・レアリティは暫定。", pending: true },
+
+      // 一般（スターターデッキ）系カード（12件）
+      { name: "雑談 ロングラン（CH）", pack: "一般", rarity: "一般", type: "配信者", cp: "-", tags: ["雑談"], effect: "長時間配信で安定して同接を稼ぐスターター軸。", pending: false },
+      { name: "FPS ナイトリーグ（FP）", pack: "一般", rarity: "一般", type: "配信者", cp: "-", tags: ["FPS"], effect: "夜のFPS枠で火力を出すスターター軸。", pending: false },
+      { name: "音楽 ステージ", pack: "一般", rarity: "一般", type: "配信者", cp: "-", tags: ["音楽"], effect: "ライブ・歌唱企画と相性の良いスターター軸。", pending: false },
+      { name: "MOBA コントロール", pack: "一般", rarity: "一般", type: "配信者", cp: "-", tags: ["MOBA"], effect: "盤面制御や連携を重視したスターター軸。", pending: false },
+      { name: "大型コラボ企画", pack: "一般", rarity: "一般", type: "企画", cp: "-", tags: ["雑談"], effect: "スタジオ枠などで開催し、登録者・収益を大きく伸ばす。", pending: false },
+      { name: "歌枠ライブ開催", pack: "一般", rarity: "一般", type: "企画", cp: "-", tags: ["音楽"], effect: "《音楽》タグと好相性の企画枠。", pending: false },
+      { name: "事前告知", pack: "一般", rarity: "一般", type: "エピソード", cp: "-", tags: ["雑談"], effect: "1h〜3h消費。次の配信や企画の展開をサポート。", pending: false },
+      { name: "緊急呼び出し", pack: "一般", rarity: "一般", type: "エピソード", cp: "-", tags: ["警察"], effect: "仲間を呼び出す単発効果カード。", pending: false },
+      { name: "切り抜き拡散", pack: "一般", rarity: "一般", type: "エピソード", cp: "-", tags: ["FPS", "雑談"], effect: "バフ・拡散系の単発エピソードカード。", pending: false },
+      { name: "神リアクション（0h）", pack: "一般", rarity: "一般", type: "リアクション", cp: "-", tags: ["雑談", "飲食店"], effect: "0hで相手や自分の動きに合わせて使える対応カード。", pending: false },
+      { name: "トーク用マイク（0h）", pack: "一般", rarity: "一般", type: "アイテム", cp: "-", tags: ["雑談", "音楽"], effect: "0hで使用できる配信サポート装備。", pending: false },
+      { name: "ゲーミングチェア（0h）", pack: "一般", rarity: "一般", type: "アイテム", cp: "-", tags: ["FPS", "MOBA"], effect: "0hで使用できる長時間配信サポート装備。", pending: false }
+    ];
+
+    const searchInput = document.getElementById("searchInput");
+    const packFilter = document.getElementById("packFilter");
+    const rarityFilter = document.getElementById("rarityFilter");
+    const typeFilter = document.getElementById("typeFilter");
+    const tagFilter = document.getElementById("tagFilter");
+    const hidePending = document.getElementById("hidePending");
+    const cardGrid = document.getElementById("cardGrid");
+    const resultCount = document.getElementById("resultCount");
+
+    function rarityClass(rarity) {
+      if (rarity === "UR") return "b-ur";
+      if (rarity === "SR") return "b-sr";
+      if (rarity === "R") return "b-r";
+      return "b-pack";
+    }
+
+    function renderCards() {
+      const q = searchInput.value.trim().toLowerCase();
+      const pack = packFilter.value;
+      const rarity = rarityFilter.value;
+      const type = typeFilter.value;
+      const tag = tagFilter.value;
+      const onlyConfirmed = hidePending.checked;
+
+      const filtered = cards.filter(c => {
+        if (onlyConfirmed && c.pending) return false;
+        if (pack && c.pack !== pack) return false;
+        if (rarity && c.rarity !== rarity) return false;
+        if (type && c.type !== type) return false;
+        if (tag && !c.tags.includes(tag)) return false;
+        if (q) {
+          const hay = `${c.name} ${c.effect} ${c.tags.join(" ")}`.toLowerCase();
+          if (!hay.includes(q)) return false;
         }
-        selectTime('t6');
+        return true;
+      });
 
-        // 2. 簡易CP計算ツール
-        const cardCountInput = document.getElementById('card-count');
-        const avgCpInput = document.getElementById('avg-cp');
-        const totalCpEl = document.getElementById('total-cp');
-        const remainingCpEl = document.getElementById('remaining-cp');
-        const statusTextEl = document.getElementById('cp-status-text');
-        const cpBarEl = document.getElementById('cp-bar');
-        const perCardHintEl = document.getElementById('per-card-hint');
+      resultCount.textContent = `表示中：${filtered.length}件 / 全${cards.length}件`;
+      cardGrid.innerHTML = "";
 
-        function updateCpCalc() {
-            const count = Math.max(0, parseInt(cardCountInput.value) || 0);
-            const avg = Math.max(0, parseInt(avgCpInput.value) || 0);
-            const total = count * avg;
-            const remaining = 2400 - total;
-            const percent = Math.min(100, (total / 2400) * 100);
+      if (filtered.length === 0) {
+        cardGrid.innerHTML = `<p class="subtext">条件に一致するカードがありません。フィルタを緩めてお試しください。</p>`;
+        return;
+      }
 
-            totalCpEl.textContent = total.toLocaleString();
-            remainingCpEl.textContent = remaining.toLocaleString();
-            cpBarEl.style.width = `${percent}%`;
+      filtered.forEach(c => {
+        const el = document.createElement("article");
+        el.className = "card";
+        el.innerHTML = `
+          <div class="card-top">
+            <span class="badge b-pack">${c.pack}</span>
+            <span class="badge ${rarityClass(c.rarity)}">${c.rarity}</span>
+            <span class="badge b-type">${c.type}</span>
+            ${c.pending ? '<span class="badge b-pending">※調査中／暫定</span>' : ''}
+          </div>
+          <h3 class="card-name">${c.name}</h3>
+          <div class="card-meta">CP：${c.cp}</div>
+          <p class="card-effect">${c.effect}</p>
+          <div class="tags">${c.tags.map(t => `<span class="tag">#${t}</span>`).join("")}</div>
+        `;
+        cardGrid.appendChild(el);
+      });
+    }
 
-            if (total <= 2400) {
-                statusTextEl.textContent = '2400 CPに収まっています！';
-                statusTextEl.className = 'text-emerald-400';
-                remainingCpEl.className = 'font-mono font-black text-xl text-neon-gold';
-                cpBarEl.className = 'h-full bg-gradient-to-r from-neon-cyan to-neon-gold transition-all duration-300';
-            } else {
-                statusTextEl.textContent = `${Math.abs(remaining).toLocaleString()} CP オーバーしています！`;
-                statusTextEl.className = 'text-rose-400';
-                remainingCpEl.className = 'font-mono font-black text-xl text-rose-400';
-                cpBarEl.className = 'h-full bg-gradient-to-r from-orange-500 to-rose-600 transition-all duration-300';
-            }
-
-            if (count > 0 && count < 40) {
-                const restCards = 40 - count;
-                const safeAvg = remaining > 0 ? Math.floor(remaining / restCards) : 0;
-                perCardHintEl.textContent = `※残り${restCards}枚は平均 ${safeAvg} CP 以下で2400に収まります`;
-            } else {
-                perCardHintEl.textContent = '※40枚すべて平均60CPでちょうど上限2400になります';
-            }
-        }
-        cardCountInput.addEventListener('input', updateCpCalc);
-        avgCpInput.addEventListener('input', updateCpCalc);
-
-        // 3. カード図鑑データ
-        const cardData = [
-            // ■ オリジナルパック（第1弾・第2弾「物語の伝承」含む）
-            { name: '伝説のナイフハート｜橘ひなの', pack: 'オリジナルパック', type: '配信者', rarity: 'UR', tags: [], cp: null, stats: '確認中', effect: '確認中', provisional: true },
-            { name: '平岩康佑｜平岩康佑', pack: 'オリジナルパック', type: '配信者', rarity: 'UR', tags: [], cp: null, stats: '確認中', effect: '確認中', provisional: true },
-            { name: '夜の歌姫 KAWAII CLUB｜KAWAII CLUB', pack: 'オリジナルパック', type: '配信者', rarity: 'UR', tags: [], cp: null, stats: '確認中', effect: '確認中', provisional: true },
-            { name: '色彩の使い手 けんき｜けんき', pack: 'オリジナルパック', type: '配信者', rarity: 'UR', tags: [], cp: null, stats: '確認中', effect: '確認中', provisional: true },
-            { name: 'プロ転売ヤー 笹木咲｜笹木咲', pack: 'オリジナルパック', type: '配信者', rarity: 'UR', tags: [], cp: null, stats: '確認中', effect: '確認中', provisional: true },
-            { name: '除夜のケツ 夕刻ロベル｜夕刻ロベル', pack: 'オリジナルパック', type: '配信者', rarity: 'UR', tags: [], cp: null, stats: '確認中', effect: '確認中', provisional: true },
-            { name: '銀色の稲妻 関優太｜関優太', pack: 'オリジナルパック', type: '配信者', rarity: 'UR', tags: [], cp: null, stats: '確認中', effect: '確認中', provisional: true },
-            { name: '家入ポポ｜家入ポポ', pack: 'オリジナルパック', type: '配信者', rarity: 'SR', tags: ['ロールプレイ'], cp: null, stats: '確認中', effect: '配信の後、自宅のほかの味方全員の「疲れ」を1つずつ取り除く', provisional: true },
-            { name: '藍沢エマ', pack: 'オリジナルパック', type: '配信者', rarity: 'R', tags: [], cp: 35, stats: '確認中', effect: '確認中', provisional: true },
-            { name: 'でかいけつで解決 千燈ゆうひ', pack: 'オリジナルパック', type: '配信者', rarity: '確認中', tags: [], cp: 74, stats: '確認中', effect: '確認中', provisional: true },
-            { name: 'わいわい', pack: 'オリジナルパック', type: '配信者', rarity: '確認中', tags: ['ロールプレイ', 'ギャング'], cp: 63, stats: '確認中', effect: '確認中', provisional: true },
-            { name: '朱名', pack: 'オリジナルパック', type: '配信者', rarity: '確認中', tags: [], cp: 47, stats: '確認中', effect: '確認中', provisional: true },
-            { name: 'けんつめし', pack: 'オリジナルパック', type: '配信者', rarity: '確認中', tags: [], cp: 47, stats: '確認中', effect: '確認中', provisional: true },
-            { name: 'コンプサウルス', pack: 'オリジナルパック', type: '配信者', rarity: '確認中', tags: [], cp: 45, stats: '確認中', effect: '確認中', provisional: true },
-            { name: 'あかめいん', pack: 'オリジナルパック', type: '配信者', rarity: '確認中', tags: [], cp: 43, stats: '確認中', effect: '確認中', provisional: true },
-            { name: 'そあら', pack: 'オリジナルパック', type: '配信者', rarity: '確認中', tags: [], cp: 38, stats: '確認中', effect: '確認中', provisional: true },
-
-            // ■ 一般カード（スターターデッキ：雑談 / FPS / 音楽 / MOBA）
-            { code: 'CH01', name: 'CH01 朝のおはよう雑談 ハル', pack: '一般（スターター）', type: '配信者', rarity: '一般', tags: ['雑談', '飲食店'], cp: 44, stats: '熱血:3 / 同接:2 / 時間:3h', effect: '朝の基本配信の後、＜話題作り＞', provisional: false },
-            { code: 'CH02', name: 'CH02 昼下がりのおしゃべり ミナ', pack: '一般（スターター）', type: '配信者', rarity: '一般', tags: ['雑談', '飲食店'], cp: 58, stats: '熱血:4 / 同接:2 / 時間:4h', effect: '基本配信の後、自宅のほかの味方1人に＜ノリ＞2', provisional: false },
-            { code: 'CH03', name: 'CH03 夜ふかしトーク ソラ', pack: '一般（スターター）', type: '配信者', rarity: '一般', tags: ['雑談', '飲食店'], cp: 61, stats: '熱血:3 / 同接:2 / 時間:5h', effect: '夜の基本配信の後、＜切り抜き＞', provisional: false },
-            { code: 'CH04', name: 'CH04 長時間配信の鉄人 ゲン', pack: '一般（スターター）', type: '配信者', rarity: '一般', tags: ['雑談', '飲食店'], cp: 37, stats: '熱血:3 / 同接:2 / 時間:6h', effect: '＜耐久配信＞＋2h延長で切り抜き動画2枚、疲れ2', provisional: false },
-            { code: 'CH10', name: 'CH10 雑談枠の告知', pack: '一般（スターター）', type: 'エピソード', rarity: '一般', tags: ['雑談'], cp: 46, stats: '使用時間:1h', effect: '次の《雑談》配信後、自宅のほかの配信者全員に＜ノリ＞2', provisional: false },
-            { code: 'CH15', name: 'CH15 配信の切れ目', pack: '一般（スターター）', type: 'リアクション', rarity: '一般', tags: ['雑談'], cp: 51, stats: '使用時間:0h', effect: '味方1人をアンタップ', provisional: false },
-            { code: 'CH18', name: 'CH18 トーク用マイク', pack: '一般（スターター）', type: 'アイテム', rarity: '一般', tags: ['雑談', '音響'], cp: 28, stats: '使用時間:0h', effect: '《雑談》の配信後、自宅のほかの味方1人に＜ノリ＞2', provisional: false },
-            { code: 'CH20', name: 'CH20 定期雑談番組', pack: '一般（スターター）', type: '企画', rarity: '一般', tags: ['雑談', 'レギュラー'], cp: 73, stats: '使用時間:5h', effect: '実力合計7以上で＋5万人。翌日6:00アンタップ', provisional: false },
-            { code: 'FP01', name: 'FP01 夜型スナイパー アオ', pack: '一般（スターター）', type: '配信者', rarity: '一般', tags: ['FPS', '警察'], cp: 51, stats: '熱血:3 / 同接:2 / 時間:4h', effect: '夜の配信の後、＜タイマン＞', provisional: false },
-            { code: 'FP02', name: 'FP02 エースアタッカー トワ', pack: '一般（スターター）', type: '配信者', rarity: '一般', tags: ['FPS'], cp: 61, stats: '熱血:5 / 同接:2 / 時間:4h', effect: '＜耐久配信＞＋2h延長で切り抜き動画2枚、疲れ2', provisional: false },
-            { code: 'FP11', name: 'FP11 オールスター中継', pack: '一般（スターター）', type: '企画', rarity: '一般', tags: ['FPS', '大型'], cp: 73, stats: '使用時間:6h', effect: 'スタジオ限定。熱血合計14以上で収益＋9万円', provisional: false },
-            { code: 'FP22', name: 'FP22 ゲーミングチェア', pack: '一般（スターター）', type: 'アイテム', rarity: '一般', tags: ['FPS'], cp: 27, stats: '使用時間:0h', effect: '詳細効果は確認中', provisional: true }
-        ];
-
-        const typeBadgeColors = {
-            '配信者': 'bg-neon-cyan/20 text-neon-cyan border-neon-cyan/30',
-            '企画': 'bg-neon-magenta/20 text-neon-magenta border-neon-magenta/30',
-            'エピソード': 'bg-neon-gold/20 text-neon-gold border-neon-gold/30',
-            'リアクション': 'bg-purple-500/20 text-purple-300 border-purple-400/30',
-            'アイテム': 'bg-emerald-500/20 text-emerald-300 border-emerald-400/30'
-        };
-
-        const rarityBadgeColors = {
-            'UR': 'bg-gradient-to-r from-amber-400 to-pink-500 text-dark-950',
-            'SR': 'bg-purple-400 text-dark-950',
-            'R': 'bg-sky-400 text-dark-950',
-            '一般': 'bg-gray-700 text-gray-200',
-            '確認中': 'bg-dark-900 border border-white/20 text-gray-400'
-        };
-
-        let activePack = 'all';
-        let activeRarity = 'all';
-        let activeType = 'all';
-        let activeTag = 'all';
-
-        document.getElementById('total-count').textContent = cardData.length;
-
-        function renderCatalog() {
-            const query = document.getElementById('search-input').value.trim().toLowerCase();
-            const grid = document.getElementById('catalog-grid');
-
-            const filtered = cardData.filter(item => {
-                const matchPack = activePack === 'all' || item.pack === activePack;
-                const matchRarity = activeRarity === 'all' || item.rarity === activeRarity;
-                const matchType = activeType === 'all' || item.type === activeType;
-                const matchTag = activeTag === 'all' || item.tags.includes(activeTag);
-                const matchQuery = !query ||
-                    item.name.toLowerCase().includes(query) ||
-                    item.effect.toLowerCase().includes(query) ||
-                    item.pack.toLowerCase().includes(query) ||
-                    item.type.toLowerCase().includes(query) ||
-                    item.rarity.toLowerCase().includes(query) ||
-                    item.tags.some(t => t.toLowerCase().includes(query));
-
-                return matchPack && matchRarity && matchType && matchTag && matchQuery;
-            });
-
-            document.getElementById('result-count').textContent = filtered.length;
-
-            if (filtered.length === 0) {
-                grid.innerHTML = `<div class="col-span-full text-center py-10 rounded-2xl bg-dark-800/60 border border-white/10 text-gray-400 text-sm">条件に一致するカードが見つかりませんでした。</div>`;
-                return;
-            }
-
-            grid.innerHTML = filtered.map(item => `
-                <article class="card-hover p-4 rounded-2xl bg-dark-800 border ${item.pack === 'オリジナルパック' ? 'border-neon-gold/30' : 'border-white/10'} flex flex-col justify-between gap-3">
-                    <div>
-                        <div class="flex flex-wrap items-center justify-between gap-1.5 mb-2">
-                            <div class="flex flex-wrap items-center gap-1.5">
-                                <span class="px-2 py-0.5 rounded text-[10px] font-black ${rarityBadgeColors[item.rarity] || rarityBadgeColors['確認中']}">${item.rarity}</span>
-                                <span class="px-2 py-0.5 rounded border text-[10px] font-bold ${typeBadgeColors[item.type] || 'bg-gray-700 text-white'}">${item.type}</span>
-                                ${item.provisional ? '<span class="px-2 py-0.5 rounded bg-amber-500/15 border border-amber-400/40 text-amber-300 text-[10px] font-bold">※調査中／暫定</span>' : ''}
-                            </div>
-                            <span class="text-xs font-mono font-black text-neon-gold">${item.cp !== null ? `CP ${item.cp}` : 'CP 確認中'}</span>
-                        </div>
-
-                        <h3 class="font-black text-white text-sm sm:text-base leading-snug mb-1.5">${item.name}</h3>
-                        <div class="text-[11px] font-bold text-gray-400 mb-2">${item.pack} ／ ${item.stats}</div>
-                        <p class="text-xs text-gray-200 leading-relaxed bg-dark-900/70 rounded-lg px-3 py-2 border border-white/5">${item.effect}</p>
-                    </div>
-
-                    ${item.tags.length > 0 ? `
-                    <div class="flex flex-wrap gap-1 pt-1">
-                        ${item.tags.map(tag => `<span class="px-2 py-0.5 rounded-full bg-dark-900 text-neon-cyan border border-neon-cyan/20 text-[10px] font-bold">#${tag}</span>`).join('')}
-                    </div>` : ''}
-                </article>
-            `).join('');
-        }
-
-        function setPackFilter(pack) {
-            activePack = pack;
-            document.querySelectorAll('.pack-btn').forEach(btn => {
-                btn.className = btn.dataset.pack === pack
-                    ? 'pack-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-neon-gold text-dark-950 transition'
-                    : 'pack-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-dark-900 border border-white/10 text-gray-300 transition';
-            });
-            renderCatalog();
-        }
-
-        function setRarityFilter(rarity) {
-            activeRarity = rarity;
-            document.querySelectorAll('.rarity-btn').forEach(btn => {
-                btn.className = btn.dataset.rarity === rarity
-                    ? 'rarity-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-neon-cyan text-dark-950 transition'
-                    : 'rarity-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-dark-900 border border-white/10 text-gray-300 transition';
-            });
-            renderCatalog();
-        }
-
-        function setTypeFilter(type) {
-            activeType = type;
-            document.querySelectorAll('.type-btn').forEach(btn => {
-                btn.className = btn.dataset.type === type
-                    ? 'type-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-neon-magenta text-white transition'
-                    : 'type-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-dark-900 border border-white/10 text-gray-300 transition';
-            });
-            renderCatalog();
-        }
-
-        function setTagFilter(tag) {
-            activeTag = tag;
-            document.querySelectorAll('.tag-btn').forEach(btn => {
-                btn.className = btn.dataset.tag === tag
-                    ? 'tag-btn px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-400 text-dark-950 transition'
-                    : 'tag-btn px-3 py-1.5 rounded-full text-xs font-bold bg-dark-900 border border-white/10 text-gray-300 transition';
-            });
-            renderCatalog();
-        }
-
-        function resetFilters() {
-            document.getElementById('search-input').value = '';
-            setPackFilter('all');
-            setRarityFilter('all');
-            setTypeFilter('all');
-            setTagFilter('all');
-        }
-
-        document.getElementById('search-input').addEventListener('input', renderCatalog);
-        renderCatalog();
-    </script>
+    [searchInput, packFilter, rarityFilter, typeFilter, tagFilter, hidePending].forEach(el => {
+      el.addEventListener("input", renderCards);
+      el.addEventListener("change", renderCards);
+    });
+    renderCards();
+  </script>
 </body>
 </html>
