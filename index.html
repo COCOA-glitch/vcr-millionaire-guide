@@ -41,7 +41,7 @@
     /* Header */
     header {
       border-bottom: 1px solid var(--border);
-      background: rgba(11, 14, 20, 0.9);
+      background: rgba(11, 14, 20, 0.92);
       backdrop-filter: blur(8px);
       position: sticky;
       top: 0;
@@ -133,6 +133,35 @@
       font-size: 13px;
       margin: 0 0 12px;
     }
+
+    /* Rules & Counters Grid */
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .rule-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+    .rule-item strong { color: var(--gold); display: block; margin-bottom: 2px; }
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+    }
+    .counter-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+    .counter-box strong { color: var(--cyan); display: block; margin-bottom: 2px; }
 
     /* Timeline */
     .timeline-bar {
@@ -352,6 +381,7 @@
         <span class="brand-badge">非公式</span>
       </div>
       <nav aria-label="ページ内ナビゲーション">
+        <a href="#rules">基本ルール</a>
         <a href="#timeline">タイムライン</a>
         <a href="#cp-calc">CP計算</a>
         <a href="#types">カード5種</a>
@@ -365,6 +395,27 @@
       <strong>【非公式・ファンメイド】</strong>
       本ページはVCR STORYのカードゲーム『MILLIONAIRE（ミリオネア）』を個人で整理した非公式早見表です。公式・運営・出演者様とは一切関係ありません。ルールの誤り・追加情報・削除依頼等はX（@あなたのID）までご連絡ください。
     </div>
+
+    <!-- 0. Rules & Counters -->
+    <section id="rules">
+      <h2>基本ルール・状態カウンター</h2>
+      <div class="panel">
+        <div class="rules-grid">
+          <div class="rule-item"><strong>勝利条件</strong>先に獲得金額が100万円を超えたプレイヤーの勝利（1対1対戦・最長10日）</div>
+          <div class="rule-item"><strong>デッキ編成</strong>40枚 / 同名カード3枚まで / 合計CP上限 2,400</div>
+          <div class="rule-item"><strong>手札・ドロー</strong>初期手札7枚（開始時にマリガン可） / ドローは6時と12時</div>
+          <div class="rule-item"><strong>場の枠</strong>スタジオ枠3枠（企画を主催可・相手も参加可） / 自宅枠3枠（基本配信）</div>
+        </div>
+        <h3 style="margin:0 0 8px;font-size:15px;color:var(--text);">状態カウンター（5種）</h3>
+        <div class="counter-grid">
+          <div class="counter-box"><strong>《疲れ》</strong>1つにつき熱血-1。4つたまると朝に起きられない。</div>
+          <div class="counter-box"><strong>《ノリ》</strong>1つにつき熱血+1。《疲れ》と打ち消し合う。</div>
+          <div class="counter-box"><strong>《進歩》</strong>制作中のカードに付与され、必要数たまると完成。</div>
+          <div class="counter-box"><strong>《話題》</strong>単体では効果なし。コストとして支払って使う。</div>
+          <div class="counter-box"><strong>《ダウン》</strong>企画の主催・参加と移動ができない（配信は可）。</div>
+        </div>
+      </div>
+    </section>
 
     <!-- 1. Timeline -->
     <section id="timeline">
@@ -414,7 +465,7 @@
           <p>場に配置して配信・企画を行う主役カード。「熱血」「同接」「使用時間」などのステータスを持つ。</p>
         </div>
         <div class="type-box">
-          <h3>企画</h3>
+          <h3>企画（PROJECT）</h3>
           <p>スタジオ枠などで開催し、大きく登録者・収益を伸ばすイベントカード。相手もゲスト参加可能。</p>
         </div>
         <div class="type-box">
@@ -434,18 +485,18 @@
 
     <!-- 4. Card Database -->
     <section id="cards">
-      <h2>カード図鑑（28件収録）</h2>
+      <h2>カード図鑑（全41件収録）</h2>
       <div class="panel">
         <p class="subtext">
-          ※現在、カード効果を順次更新中です。「※調査中／暫定」のカードの正確な情報をお持ちの方は、ぜひX（@あなたのID）までリプで教えてください！
+          ※確認できた事実データ（CP・属性・一部効果）を順次反映しています。「※調査中／暫定」のカードの正確な効果をご存知の方は、ぜひX（@あなたのID）まで教えてください！
         </p>
 
         <div class="filters">
-          <input type="search" id="searchInput" placeholder="カード名・効果で検索..." />
+          <input type="search" id="searchInput" placeholder="カード名・効果・CPで検索..." />
           <select id="packFilter">
             <option value="">すべてのパック</option>
             <option value="第1弾">第1弾（2026/12/15）</option>
-            <option value="第2弾">第2弾 物語の伝承（2026/12/18）</option>
+            <option value="第2弾">第2弾（2026/12/18）</option>
             <option value="オリジナル">オリジナル（弾数確認中）</option>
             <option value="一般">一般（スターター）</option>
           </select>
@@ -455,6 +506,7 @@
             <option value="SR">SR</option>
             <option value="R">R</option>
             <option value="一般">一般</option>
+            <option value="不明">不明</option>
           </select>
           <select id="typeFilter">
             <option value="">すべてのカード種別</option>
@@ -470,6 +522,9 @@
             <option value="FPS">FPS</option>
             <option value="音楽">音楽</option>
             <option value="MOBA">MOBA</option>
+            <option value="ロールプレイ">ロールプレイ</option>
+            <option value="クリエイティブ">クリエイティブ</option>
+            <option value="ギャング">ギャング</option>
             <option value="飲食店">飲食店</option>
             <option value="警察">警察</option>
           </select>
@@ -477,8 +532,8 @@
 
         <div class="filter-row">
           <label class="toggle-label">
-            <input type="checkbox" id="hidePending" checked />
-            <span>調査中／暫定カードを隠す（確認済みのみ表示）</span>
+            <input type="checkbox" id="hidePending" />
+            <span>調査中／暫定カードを隠す（効果確定済みのみ表示）</span>
           </label>
           <div class="count-badge" id="resultCount">表示中：0件</div>
         </div>
@@ -507,7 +562,7 @@
     <footer>
       <p>
         VCR STORY『MILLIONAIRE』非公式ファンメイド早見表｜制作：@あなたのID<br />
-        記載の名称・仕様等は有志まとめ等をもとに整理した参考情報です。権利者様からの削除・修正要請があれば速やかに対応いたします。
+        記載の名称・仕様・数値等は有志まとめ等をもとに個人整理した参考情報です。権利者様からの削除・修正要請があれば速やかに対応いたします。
       </p>
     </footer>
   </main>
@@ -515,13 +570,13 @@
   <script>
     // タイムラインデータ
     const timelineSteps = [
-      { time: "06:00 - 09:00", title: "朝枠・準備フェーズ", desc: "1日の始まり。ドローや手札の整理、朝活配信の配置、＜疲れ＞の管理を確認します。" },
-      { time: "09:00 - 12:00", title: "午前配信フェーズ", desc: "雑談や軽いエピソードカードを使って土台づくり。同接と収益をコツコツ積み上げます。" },
-      { time: "12:00 - 15:00", title: "昼枠・展開フェーズ", desc: "中盤の展開。タグシナジー（雑談・飲食店・FPS等）を意識して配信者を並べます。" },
-      { time: "15:00 - 18:00", title: "夕方・企画準備フェーズ", desc: "大型企画に向けたバフやアイテム（0h）の温存・使用タイミングを見極める時間帯。" },
-      { time: "18:00 - 21:00", title: "ゴールデンタイム", desc: "登録者・同接が最も伸びやすい勝負所。企画カードや主力配信者の効果を一気に展開します。" },
-      { time: "21:00 - 24:00", title: "深夜前・応酬フェーズ", desc: "リアクション（0h）でのカウンターや妨害・防御の駆け引きが激しくなる時間帯。" },
-      { time: "24:00 - 26:00", title: "延長戦・締めフェーズ", desc: "残り時間（h）を使い切って最終スコアを確定。翌日に疲れを残さない立ち回りも重要です。" }
+      { time: "06:00 - 09:00", title: "朝枠・ドローフェーズ", desc: "6時のドローで手札を補充。＜疲れ＞が4つたまっている配信者が朝に起きられるか確認し、朝活の配置を整えます。" },
+      { time: "09:00 - 12:00", title: "午前配信フェーズ", desc: "自宅枠での基本配信や軽いエピソードカードで土台づくり。12時のドローを見据えて手札を使います。" },
+      { time: "12:00 - 15:00", title: "昼枠・ドロー＆展開", desc: "12時に2回目のドロー。タグシナジー（雑談・FPS・ロールプレイ等）を意識して配信者を並べます。" },
+      { time: "15:00 - 18:00", title: "夕方・企画準備フェーズ", desc: "大型企画（PROJECT）に向けたバフやアイテム（0h）の温存・使用タイミングを見極める時間帯。" },
+      { time: "18:00 - 21:00", title: "ゴールデンタイム", desc: "獲得金額を大きく伸ばす勝負所。スタジオ枠の企画や主力UR/SR配信者の効果を展開します。" },
+      { time: "21:00 - 24:00", title: "深夜前・応酬フェーズ", desc: "リアクション（0h）でのカウンターや妨害・防御の駆け引き。夜開始の企画カードにも注目。" },
+      { time: "24:00 - 26:00", title: "延長戦・締めフェーズ", desc: "26時（1日の終わり）に向けて残り時間を使い切り、先に獲得金額100万円超えを目指します。" }
     ];
 
     const timelineBar = document.getElementById("timelineBar");
@@ -574,36 +629,56 @@
     [cardCountEl, avgCpEl, bonusCpEl].forEach(el => el.addEventListener("input", updateCpCalc));
     updateCpCalc();
 
-    // カードデータ（全28件：ライバーカード16件＋一般スターター系12件）
+    // カードデータ（全41件：ライバーカード29件＋一般スターター系12件）
     const cards = [
-      // ライバーカード（16件）
-      { name: "家入ポポ", pack: "オリジナル", rarity: "SR", type: "配信者", cp: "-", tags: ["雑談"], effect: "自宅のほかの味方全員の＜疲れ＞を1つずつ取り除く。", pending: false },
-      { name: "伝説のナイフハート 橘ひなの", pack: "第1弾", rarity: "UR", type: "配信者", cp: "-", tags: ["FPS"], effect: "詳細効果は確認中。", pending: true },
-      { name: "平岩康佑", pack: "第1弾", rarity: "UR", type: "配信者", cp: "-", tags: ["雑談"], effect: "詳細効果は確認中。", pending: true },
-      { name: "夜の歌姫 KAWAII CLUB", pack: "第1弾", rarity: "UR", type: "配信者", cp: "-", tags: ["音楽"], effect: "詳細効果は確認中。", pending: true },
-      { name: "色彩の使い手 けんき", pack: "第1弾", rarity: "UR", type: "配信者", cp: "-", tags: ["FPS"], effect: "詳細効果は確認中。", pending: true },
-      { name: "プロ転売ヤー 笹木咲", pack: "第2弾", rarity: "UR", type: "配信者", cp: "-", tags: ["雑談"], effect: "詳細効果は確認中。", pending: true },
-      { name: "除夜のケツ 夕刻ロベル", pack: "第2弾", rarity: "UR", type: "配信者", cp: "-", tags: ["雑談"], effect: "詳細効果は確認中。", pending: true },
-      { name: "銀色の稲妻 関優太", pack: "第2弾", rarity: "UR", type: "配信者", cp: "-", tags: ["FPS"], effect: "詳細効果は確認中。", pending: true },
+      // UR（10件）
+      { name: "夜の歌姫 KAWAII CLUB", pack: "第1弾", rarity: "UR", type: "配信者", cp: "75", tags: ["音楽"], effect: "音楽ジャンルの配信で伸びる効果を持つ。新衣装着用時、味方全体に《ノリ》を付与。", pending: false },
+      { name: "除夜のケツ 夕刻ロベル", pack: "第2弾", rarity: "UR", type: "企画", cp: "72", tags: ["クリエイティブ"], effect: "夜開始の5時間クリエイティブ大型企画。2人以上・熱血合計12以上で報酬+7万円。", pending: false },
+      { name: "伝説のナイフハート 橘ひなの", pack: "第1弾", rarity: "UR", type: "配信者", cp: "70", tags: ["FPS"], effect: "CP70。詳細効果は確認中。", pending: true },
+      { name: "平岩康佑", pack: "第1弾", rarity: "UR", type: "配信者", cp: "49", tags: ["雑談"], effect: "CP49。詳細効果は確認中。", pending: true },
+      { name: "色彩の使い手 けんき", pack: "第1弾", rarity: "UR", type: "配信者", cp: "75", tags: ["FPS"], effect: "CP75（通常版はCP65）。詳細効果は確認中。", pending: true },
+      { name: "プロ転売ヤー 笹木咲", pack: "第2弾", rarity: "UR", type: "配信者", cp: "73", tags: ["クリエイティブ", "ギャング"], effect: "CP73。クリエイティブ／ギャング属性。詳細効果は確認中。", pending: true },
+      { name: "銀色の稲妻 関優太", pack: "第2弾", rarity: "UR", type: "配信者", cp: "73", tags: ["FPS"], effect: "CP73。FPSタグ。詳細効果は確認中。", pending: true },
+      { name: "看板獣 るんちょま（ルンルン）", pack: "第2弾", rarity: "UR", type: "配信者", cp: "75", tags: [], effect: "CP75。第2弾収録。詳細効果は確認中。", pending: true },
+      { name: "全てを破壊するもの 紫宮るな", pack: "オリジナル", rarity: "UR", type: "配信者", cp: "-", tags: [], effect: "相手の妨害系効果。CP・詳細効果は確認中。", pending: true },
+      { name: "天開司（正式名確認中）", pack: "オリジナル", rarity: "UR", type: "配信者", cp: "-", tags: [], effect: "カードショップ店員本人のURカード。カード名・CP・効果は確認中。", pending: true },
+
+      // SR（2件＋候補1件）
+      { name: "家入ポポ", pack: "オリジナル", rarity: "SR", type: "配信者", cp: "-", tags: ["ロールプレイ"], effect: "ロールプレイ属性。配信の後、自宅のほかの味方全員の《疲れ》を1つずつ取り除く。", pending: false },
+      { name: "紫宮るな（SR）", pack: "オリジナル", rarity: "SR", type: "配信者", cp: "75", tags: ["クリエイティブ"], effect: "CP75。クリエイティブ属性。UR版とは別カード。詳細効果は確認中。", pending: true },
+      { name: "ゆふな", pack: "オリジナル", rarity: "SR", type: "配信者", cp: "58", tags: ["MOBA", "ギャング"], effect: "CP58（金枠・SR候補）。MOBA／ギャング属性。詳細効果は確認中。", pending: true },
+
+      // R・その他ライバーカード（16件）
       { name: "藍沢エマ", pack: "オリジナル", rarity: "R", type: "配信者", cp: "35", tags: ["FPS"], effect: "CP35。詳細効果は確認中。", pending: true },
-      { name: "でかいけつで解決 千燈ゆうひ", pack: "オリジナル", rarity: "SR", type: "配信者", cp: "74", tags: ["MOBA"], effect: "CP74。詳細効果・レアリティは暫定。", pending: true },
-      { name: "わいわい", pack: "オリジナル", rarity: "SR", type: "配信者", cp: "63", tags: ["雑談"], effect: "CP63。詳細効果・レアリティは暫定。", pending: true },
-      { name: "朱名", pack: "オリジナル", rarity: "R", type: "配信者", cp: "47", tags: ["FPS"], effect: "CP47。詳細効果・レアリティは暫定。", pending: true },
-      { name: "けんつめし", pack: "オリジナル", rarity: "R", type: "配信者", cp: "47", tags: ["雑談"], effect: "CP47。詳細効果・レアリティは暫定。", pending: true },
-      { name: "コンプサウルス", pack: "オリジナル", rarity: "R", type: "配信者", cp: "45", tags: ["飲食店"], effect: "CP45。詳細効果・レアリティは暫定。", pending: true },
-      { name: "あかめいん", pack: "オリジナル", rarity: "R", type: "配信者", cp: "43", tags: ["FPS"], effect: "CP43。詳細効果・レアリティは暫定。", pending: true },
-      { name: "そあら", pack: "オリジナル", rarity: "R", type: "配信者", cp: "38", tags: ["音楽"], effect: "CP38。詳細効果・レアリティは暫定。", pending: true },
+      { name: "でかいけつで解決 千燈ゆうひ", pack: "オリジナル", rarity: "不明", type: "配信者", cp: "74", tags: ["MOBA"], effect: "CP74。詳細効果は確認中。", pending: true },
+      { name: "神楽めあ", pack: "オリジナル", rarity: "不明", type: "配信者", cp: "66", tags: [], effect: "CP66。詳細効果は確認中。", pending: true },
+      { name: "日向まる", pack: "オリジナル", rarity: "不明", type: "配信者", cp: "65", tags: [], effect: "CP65。詳細効果は確認中。", pending: true },
+      { name: "わいわい", pack: "オリジナル", rarity: "不明", type: "配信者", cp: "63", tags: ["ロールプレイ", "ギャング"], effect: "CP63。ロールプレイ／ギャング属性。詳細効果は確認中。", pending: true },
+      { name: "スーパーアイドルおさでい", pack: "オリジナル", rarity: "不明", type: "配信者", cp: "59", tags: [], effect: "CP59。詳細効果は確認中。", pending: true },
+      { name: "斎木こまり", pack: "オリジナル", rarity: "不明", type: "配信者", cp: "56", tags: [], effect: "CP56。詳細効果は確認中。", pending: true },
+      { name: "白河しらせ", pack: "オリジナル", rarity: "不明", type: "配信者", cp: "56", tags: ["音楽"], effect: "CP56。音楽属性。詳細効果は確認中。", pending: true },
+      { name: "本間ひまわり", pack: "オリジナル", rarity: "不明", type: "配信者", cp: "56", tags: [], effect: "CP56。詳細効果は確認中。", pending: true },
+      { name: "神白ななせ", pack: "オリジナル", rarity: "不明", type: "配信者", cp: "51", tags: [], effect: "CP51。詳細効果は確認中。", pending: true },
+      { name: "Day1", pack: "オリジナル", rarity: "不明", type: "配信者", cp: "50", tags: [], effect: "CP50。詳細効果は確認中。", pending: true },
+      { name: "如月れん", pack: "オリジナル", rarity: "不明", type: "配信者", cp: "49", tags: [], effect: "CP49。詳細効果は確認中。", pending: true },
+      { name: "朱名", pack: "オリジナル", rarity: "不明", type: "配信者", cp: "47", tags: ["FPS"], effect: "CP47。詳細効果は確認中。", pending: true },
+      { name: "けんつめし", pack: "オリジナル", rarity: "不明", type: "配信者", cp: "47", tags: ["雑談"], effect: "CP47。詳細効果は確認中。", pending: true },
+      { name: "コンプサウルス", pack: "オリジナル", rarity: "不明", type: "配信者", cp: "45", tags: ["飲食店"], effect: "CP45。詳細効果は確認中。", pending: true },
+      { name: "あかめいん", pack: "オリジナル", rarity: "不明", type: "配信者", cp: "43", tags: ["FPS"], effect: "CP43。詳細効果は確認中。", pending: true },
+      { name: "あっと", pack: "オリジナル", rarity: "不明", type: "配信者", cp: "40", tags: ["FPS"], effect: "CP40。FPS属性。詳細効果は確認中。", pending: true },
+      { name: "そあら", pack: "オリジナル", rarity: "不明", type: "配信者", cp: "38", tags: ["音楽"], effect: "CP38。詳細効果は確認中。", pending: true },
+      { name: "ペトラナイトメア", pack: "オリジナル", rarity: "不明", type: "配信者", cp: "-", tags: [], effect: "存在確認済み。CP・詳細効果は確認中。", pending: true },
 
       // 一般（スターターデッキ）系カード（12件）
-      { name: "雑談 ロングラン（CH）", pack: "一般", rarity: "一般", type: "配信者", cp: "-", tags: ["雑談"], effect: "長時間配信で安定して同接を稼ぐスターター軸。", pending: false },
-      { name: "FPS ナイトリーグ（FP）", pack: "一般", rarity: "一般", type: "配信者", cp: "-", tags: ["FPS"], effect: "夜のFPS枠で火力を出すスターター軸。", pending: false },
-      { name: "音楽 ステージ", pack: "一般", rarity: "一般", type: "配信者", cp: "-", tags: ["音楽"], effect: "ライブ・歌唱企画と相性の良いスターター軸。", pending: false },
-      { name: "MOBA コントロール", pack: "一般", rarity: "一般", type: "配信者", cp: "-", tags: ["MOBA"], effect: "盤面制御や連携を重視したスターター軸。", pending: false },
+      { name: "雑談 ロングラン（CH）", pack: "一般", rarity: "一般", type: "配信者", cp: "-", tags: ["雑談"], effect: "長時間配信で安定して同接を稼ぐスターター軸（1,500万円）。", pending: false },
+      { name: "FPS ナイトリーグ（FP）", pack: "一般", rarity: "一般", type: "配信者", cp: "-", tags: ["FPS"], effect: "夜のFPS枠で火力を出すスターター軸（1,500万円）。", pending: false },
+      { name: "音楽 ステージ", pack: "一般", rarity: "一般", type: "配信者", cp: "-", tags: ["音楽"], effect: "ライブ・歌唱企画と相性の良いスターター軸（1,500万円）。", pending: false },
+      { name: "MOBA コントロール", pack: "一般", rarity: "一般", type: "配信者", cp: "-", tags: ["MOBA"], effect: "盤面制御や連携を重視したスターター軸（1,500万円）。", pending: false },
+      { name: "ロールプレイ 眠らない街", pack: "一般", rarity: "一般", type: "配信者", cp: "-", tags: ["ロールプレイ"], effect: "ロールプレイ属性を軸にしたスターターデッキ（1,500万円）。", pending: false },
+      { name: "クリエイティブ 制作スタジオ", pack: "一般", rarity: "一般", type: "配信者", cp: "-", tags: ["クリエイティブ"], effect: "クリエイティブ属性を軸にしたスターターデッキ（1,500万円）。", pending: false },
       { name: "大型コラボ企画", pack: "一般", rarity: "一般", type: "企画", cp: "-", tags: ["雑談"], effect: "スタジオ枠などで開催し、登録者・収益を大きく伸ばす。", pending: false },
-      { name: "歌枠ライブ開催", pack: "一般", rarity: "一般", type: "企画", cp: "-", tags: ["音楽"], effect: "《音楽》タグと好相性の企画枠。", pending: false },
       { name: "事前告知", pack: "一般", rarity: "一般", type: "エピソード", cp: "-", tags: ["雑談"], effect: "1h〜3h消費。次の配信や企画の展開をサポート。", pending: false },
       { name: "緊急呼び出し", pack: "一般", rarity: "一般", type: "エピソード", cp: "-", tags: ["警察"], effect: "仲間を呼び出す単発効果カード。", pending: false },
-      { name: "切り抜き拡散", pack: "一般", rarity: "一般", type: "エピソード", cp: "-", tags: ["FPS", "雑談"], effect: "バフ・拡散系の単発エピソードカード。", pending: false },
       { name: "神リアクション（0h）", pack: "一般", rarity: "一般", type: "リアクション", cp: "-", tags: ["雑談", "飲食店"], effect: "0hで相手や自分の動きに合わせて使える対応カード。", pending: false },
       { name: "トーク用マイク（0h）", pack: "一般", rarity: "一般", type: "アイテム", cp: "-", tags: ["雑談", "音楽"], effect: "0hで使用できる配信サポート装備。", pending: false },
       { name: "ゲーミングチェア（0h）", pack: "一般", rarity: "一般", type: "アイテム", cp: "-", tags: ["FPS", "MOBA"], effect: "0hで使用できる長時間配信サポート装備。", pending: false }
@@ -640,7 +715,7 @@
         if (type && c.type !== type) return false;
         if (tag && !c.tags.includes(tag)) return false;
         if (q) {
-          const hay = `${c.name} ${c.effect} ${c.tags.join(" ")}`.toLowerCase();
+          const hay = `${c.name} ${c.cp} ${c.effect} ${c.tags.join(" ")}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
